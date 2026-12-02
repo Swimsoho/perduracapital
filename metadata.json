@@ -1,0 +1,8 @@
+{
+  "name": "Remix Perdura Capital",
+  "description": "Permanent capital, disciplined stewardship, AI advisory, and fractional CFO services for enduring mid-market businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
