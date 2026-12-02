@@ -58,6 +58,7 @@ export function PartnerInquirySection({
   const [organization, setOrganization] = useState('');
   const [message, setMessage] = useState(prefilledNote);
   const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -67,10 +68,13 @@ export function PartnerInquirySection({
     }
   }, [prefilledNote]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const trimmedName = fullName.trim();
     const trimmedEmail = email.trim();
+    const trimmedOrg = organization.trim();
     const trimmedMessage = message.trim();
 
     if (!trimmedName) {
@@ -87,7 +91,33 @@ export function PartnerInquirySection({
     }
 
     setError(null);
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          track: selectedTrack,
+          fullName: trimmedName,
+          email: trimmedEmail,
+          organization: trimmedOrg,
+          message: trimmedMessage,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) {
+        setError(data.error || 'Unable to submit inquiry right now. Please try again.');
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError('Network error while sending inquiry. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -96,6 +126,7 @@ export function PartnerInquirySection({
     setOrganization('');
     setMessage('');
     setError(null);
+    setIsSubmitting(false);
     setSubmitted(false);
   };
 
@@ -302,9 +333,10 @@ export function PartnerInquirySection({
                     </span>
                     <button
                       type="submit"
-                      className="px-6 py-3 text-xs font-semibold tracking-wide text-[#FAF8F4] bg-[#2A3B4C] hover:bg-[#9E6330] transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
+                      disabled={isSubmitting}
+                      className="px-6 py-3 text-xs font-semibold tracking-wide text-[#FAF8F4] bg-[#2A3B4C] hover:bg-[#9E6330] disabled:opacity-60 disabled:cursor-not-allowed transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      Submit Confidential Inquiry
+                      {isSubmitting ? 'Sending Inquiry...' : 'Submit Confidential Inquiry'}
                     </button>
                   </div>
                 </form>
