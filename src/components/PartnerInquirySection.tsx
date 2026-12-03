@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CheckCircle2, FileText } from 'lucide-react';
+import { CheckCircle2, Copy, FileText, Mail } from 'lucide-react';
 import type { InquiryTrack } from '../data/perduraData';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
@@ -58,6 +58,8 @@ export function PartnerInquirySection({
   const [organization, setOrganization] = useState('');
   const [message, setMessage] = useState(prefilledNote);
   const [error, setError] = useState<string | null>(null);
+  const [showFallbackActions, setShowFallbackActions] = useState(false);
+  const [copiedFallback, setCopiedFallback] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -67,6 +69,51 @@ export function PartnerInquirySection({
       setSubmitted(false);
     }
   }, [prefilledNote]);
+
+  const activeTrackMeta =
+    TRACK_LABELS.find((t) => t.id === selectedTrack) ?? TRACK_LABELS[0];
+
+  const getInquiryEndpoint = (): string => {
+    const customEndpoint = (import.meta.env.VITE_INQUIRY_ENDPOINT ?? '').trim();
+    if (customEndpoint && (customEndpoint.startsWith('https://') || customEndpoint.startsWith('/'))) {
+      return customEndpoint;
+    }
+    return '/api/inquiry';
+  };
+
+  const buildMailtoHref = (): string => {
+    const contactEmail = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim();
+    const safeRecipient = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail) ? contactEmail : '';
+    const subject = `[Perdura Inquiry · ${activeTrackMeta.label}] ${fullName.trim()}`;
+    const body = [
+      `Inquiry Focus: ${activeTrackMeta.label}`,
+      `Full Name: ${fullName.trim()}`,
+      `Business Email: ${email.trim()}`,
+      `Company / Organization: ${organization.trim() || 'Not provided'}`,
+      ``,
+      `Message:`,
+      message.trim(),
+    ].join('\n');
+    return `mailto:${safeRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleCopyInquiry = async () => {
+    const formatted = [
+      `Inquiry Focus: ${activeTrackMeta.label}`,
+      `Full Name: ${fullName.trim()}`,
+      `Business Email: ${email.trim()}`,
+      `Company / Organization: ${organization.trim() || 'Not provided'}`,
+      ``,
+      message.trim(),
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(formatted);
+      setCopiedFallback(true);
+      setTimeout(() => setCopiedFallback(false), 2500);
+    } catch {
+      setCopiedFallback(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -79,26 +126,36 @@ export function PartnerInquirySection({
 
     if (!trimmedName) {
       setError('Please enter your full name.');
+      setShowFallbackActions(false);
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setError('Please enter a valid business email address.');
+      setShowFallbackActions(false);
       return;
     }
     if (!trimmedMessage) {
       setError('Please share brief context regarding your business or inquiry.');
+      setShowFallbackActions(false);
       return;
     }
 
     setError(null);
+    setShowFallbackActions(false);
     setIsSubmitting(true);
 
+    const endpoint = getInquiryEndpoint();
+
     try {
-      const response = await fetch('/api/inquiry', {
+      const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
         body: JSON.stringify({
           track: selectedTrack,
+          trackLabel: activeTrackMeta.label,
           fullName: trimmedName,
           email: trimmedEmail,
           organization: trimmedOrg,
@@ -106,15 +163,41 @@ export function PartnerInquirySection({
         }),
       });
 
-      const data = (await response.json().catch(() => ({}))) as { error?: string };
-      if (!response.ok) {
-        setError(data.error || 'Unable to submit inquiry right now. Please try again.');
+      const contentType = response.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+
+      if (!isJson) {
+        setError(
+          'Email API (/api/inquiry) is not active on this host. If this site is deployed on static hosting (such as GitHub Pages), deploy to Vercel or a Node server with RESEND_API_KEY and INQUIRY_TO_EMAIL configured, or send your inquiry using your email client below.'
+        );
+        setShowFallbackActions(true);
+        return;
+      }
+
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        code?: string;
+      } | null;
+
+      if (!response.ok || !data || data.ok === false) {
+        setError(
+          data?.error || 'Unable to submit inquiry right now. Please try again shortly.'
+        );
+        setShowFallbackActions(true);
+        return;
+      }
+
+      if (endpoint === '/api/inquiry' && data.ok !== true) {
+        setError('Unexpected response from the inquiry service. Please try again.');
+        setShowFallbackActions(true);
         return;
       }
 
       setSubmitted(true);
     } catch {
-      setError('Network error while sending inquiry. Please try again.');
+      setError('Network error while sending inquiry. Please try again or use your email client below.');
+      setShowFallbackActions(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -126,12 +209,11 @@ export function PartnerInquirySection({
     setOrganization('');
     setMessage('');
     setError(null);
+    setShowFallbackActions(false);
+    setCopiedFallback(false);
     setIsSubmitting(false);
     setSubmitted(false);
   };
-
-  const activeTrackMeta =
-    TRACK_LABELS.find((t) => t.id === selectedTrack) ?? TRACK_LABELS[0];
 
   return (
     <section id="partner" className="bg-white border-b border-[#D8D1C5]">
@@ -322,9 +404,33 @@ export function PartnerInquirySection({
                   </div>
 
                   {error && (
-                    <p role="alert" className="text-xs font-medium text-[#9A3412]">
-                      {error}
-                    </p>
+                    <div
+                      role="alert"
+                      className="p-3.5 bg-[#FFF7ED] border border-[#FED7AA] rounded-sm space-y-3"
+                    >
+                      <p className="text-xs font-medium text-[#9A3412] leading-relaxed">
+                        {error}
+                      </p>
+                      {showFallbackActions && (
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <a
+                            href={buildMailtoHref()}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#192736] bg-white border border-[#D8D1C5] hover:border-[#9E6330] transition-colors rounded-sm"
+                          >
+                            <Mail className="w-3.5 h-3.5 text-[#9E6330]" />
+                            <span>Open in Email App</span>
+                          </a>
+                          <button
+                            type="button"
+                            onClick={handleCopyInquiry}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#192736] bg-white border border-[#D8D1C5] hover:border-[#255387] transition-colors rounded-sm cursor-pointer"
+                          >
+                            <Copy className="w-3.5 h-3.5 text-[#255387]" />
+                            <span>{copiedFallback ? 'Copied Inquiry' : 'Copy Inquiry Text'}</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   )}
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
