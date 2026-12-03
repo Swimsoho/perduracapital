@@ -1,3 +1,5 @@
+/// <reference types="node" />
+
 interface InquiryReq {
   method?: string;
   body?: unknown;
