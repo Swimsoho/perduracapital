@@ -73,10 +73,10 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
                 href="https://www.perduracfo.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-medium text-[#E2F0EC] border border-[#347D70] hover:border-white transition-colors rounded-sm whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-[#102E29] bg-white border-2 border-[#D6B084] hover:bg-[#F4F1EA] shadow-md transition-colors rounded-sm whitespace-nowrap shrink-0"
               >
                 <span>Visit perduracfo.com</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-4 h-4 text-[#1B4D45]" />
               </a>
             </div>
           </motion.div>
@@ -335,10 +335,19 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
+              <a
+                href="https://www.perduracfo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-[#102E29] bg-white border-2 border-[#D6B084] hover:bg-[#F4F1EA] shadow-md transition-colors rounded-sm whitespace-nowrap shrink-0"
+              >
+                <span>Visit Full Site (perduracfo.com)</span>
+                <ArrowUpRight className="w-4 h-4 text-[#1B4D45]" />
+              </a>
               <button
                 type="button"
                 onClick={() => onNavigateView('ai')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-[#192736] bg-[#D6B084] hover:bg-[#E5C69F] transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white border border-[#5B87BD] hover:border-white transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Explore AI Advisory</span>
                 <ArrowRight className="w-3.5 h-3.5" />

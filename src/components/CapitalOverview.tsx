@@ -177,6 +177,38 @@ export function CapitalOverview({
                   <span>Institutional Overview Brief</span>
                 </button>
               </div>
+
+              <div className="mt-6 pt-5 border-t border-[#D8D1C5]">
+                <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#526071] mb-2.5">
+                  Dedicated Practice Sites
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+                  <a
+                    href="https://www.perduracfo.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-3 px-4 py-3 bg-white border border-[#C8DFD9] border-l-4 border-l-[#1B4D45] hover:border-[#1B4D45] rounded-sm transition-colors"
+                  >
+                    <div>
+                      <div className="text-xs font-bold text-[#1B4D45]">Perdura CFO</div>
+                      <div className="font-mono text-[11px] text-[#4A5568]">perduracfo.com</div>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[#1B4D45] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                  <a
+                    href="https://app.perduracapital.ai/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-3 px-4 py-3 bg-white border border-[#CBD9EB] border-l-4 border-l-[#255387] hover:border-[#255387] rounded-sm transition-colors"
+                  >
+                    <div>
+                      <div className="text-xs font-bold text-[#255387]">Perdura AI Advisory</div>
+                      <div className="font-mono text-[11px] text-[#4A5568]">app.perduracapital.ai</div>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[#255387] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </div>
+              </div>
             </motion.div>
 
             <div className="lg:col-span-5">
@@ -644,9 +676,13 @@ export function CapitalOverview({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 text-xs text-[#CBD5E1] hover:text-white transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-white bg-white/10 border border-white/25 hover:bg-white hover:text-[#111E2E] transition-colors rounded-sm whitespace-nowrap shrink-0"
                         >
-                          <span>Platform</span>
+                          <span>
+                            {entity.externalUrl.includes('perduracfo.com')
+                              ? 'Visit perduracfo.com'
+                              : 'Visit app.perduracapital.ai'}
+                          </span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       )}

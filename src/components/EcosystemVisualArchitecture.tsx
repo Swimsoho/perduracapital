@@ -189,9 +189,21 @@ export function EcosystemVisualArchitecture({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-white/15 text-xs font-bold text-[#E2BD82] group-hover:text-white transition-colors">
-              <span>Explore Perdura CFO Interactive Workspace</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/15">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E2BD82] group-hover:text-white transition-colors">
+                <span>Explore Overview</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+              <a
+                href="https://www.perduracfo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#103831] bg-[#D6B084] hover:bg-white transition-colors rounded-sm whitespace-nowrap shrink-0"
+              >
+                <span>Detailed Site</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </motion.div>
 
@@ -247,9 +259,21 @@ export function EcosystemVisualArchitecture({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-white/15 text-xs font-bold text-[#E2BD82] group-hover:text-white transition-colors">
-              <span>Explore AI Advisory &amp; ROI Benchmarks</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/15">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E2BD82] group-hover:text-white transition-colors">
+                <span>Explore Overview</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+              <a
+                href="https://app.perduracapital.ai/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#192736] bg-[#D6B084] hover:bg-white transition-colors rounded-sm whitespace-nowrap shrink-0"
+              >
+                <span>Detailed Site</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </motion.div>
         </div>

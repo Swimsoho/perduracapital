@@ -76,10 +76,10 @@ export function AiAdvisoryView({ onNavigateView, onStartInquiry }: AiAdvisoryVie
                 href="https://app.perduracapital.ai/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-medium text-[#E2E8F0] border border-[#4E7CB3] hover:border-white transition-colors rounded-sm whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-[#111E2E] bg-white border-2 border-[#D6B084] hover:bg-[#F4F1EA] shadow-md transition-colors rounded-sm whitespace-nowrap shrink-0"
               >
                 <span>Open Client Intake Portal</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-4 h-4 text-[#255387]" />
               </a>
             </div>
           </motion.div>
@@ -484,6 +484,41 @@ export function AiAdvisoryView({ onNavigateView, onStartInquiry }: AiAdvisoryVie
                   </div>
                 );
               })}
+            </div>
+
+            <div className="mt-10 p-7 bg-gradient-to-br from-[#192736] to-[#255387] text-[#FAF8F4] rounded-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold tracking-widest uppercase text-[#D6B084] mb-2">
+                  Dedicated AI Advisory Site
+                </p>
+                <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-white mb-2">
+                  Continue to the full Perdura AI Advisory platform.
+                </h3>
+                <p className="text-sm text-[#DCE8F7] leading-relaxed">
+                  Explore detailed readiness assessments, workflow blueprints, and direct client
+                  intake on our dedicated AI Advisory site at app.perduracapital.ai.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <a
+                  href="https://app.perduracapital.ai/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-[#111E2E] bg-white border-2 border-[#D6B084] hover:bg-[#F4F1EA] shadow-md transition-colors rounded-sm whitespace-nowrap shrink-0"
+                >
+                  <span>Visit app.perduracapital.ai</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#255387]" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onStartInquiry('ai-advisory', 'Requesting a 60-minute Executive AI Briefing.')
+                  }
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white border border-[#5B87BD] hover:border-white transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>Inquire Here</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
