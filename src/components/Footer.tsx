@@ -54,6 +54,15 @@ export function Footer({ onNavigateView }: FooterProps) {
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigateView('projects')}
+                  className="hover:text-[#D6B084] transition-colors cursor-pointer"
+                >
+                  Projects &amp; Platforms
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigateView('ai')}
                   className="hover:text-[#93C5FD] transition-colors cursor-pointer"
                 >

@@ -13,6 +13,7 @@ import {
   type InquiryTrack,
 } from '../data/perduraData';
 import { AiImpactComparisonChart } from './DataVisualizations';
+import { AiPortfolioAndRoiSection } from './AiPortfolioAndRoiSection';
 import { EditorialImage } from './EditorialImage';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
@@ -84,8 +85,38 @@ export function AiAdvisoryView({ onNavigateView, onStartInquiry }: AiAdvisoryVie
             </div>
           </motion.div>
 
+          {/* Prominent Hero Highlight: Proven Build Portfolio & Projects Showcase */}
+          <div className="mt-8 p-4 sm:p-5 bg-white/10 border border-[#D6B084]/50 rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#D6B084] mb-1">
+                Proven Build Portfolio · 75+ Production Portals &amp; AI Systems
+              </p>
+              <p className="text-sm text-[#EEF5FC]">
+                Explore custom CFO command centers, PE underwriting workbenches, vertical ERPs, and
+                SEO/AEO video growth engines already delivered—built to replace costly SaaS bloat.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="#ai-portfolio"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#111E2E] bg-[#D6B084] hover:bg-[#E5C69F] transition-colors rounded-sm whitespace-nowrap shrink-0"
+              >
+                <span>Jump to Section 05 Portfolio</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+              <button
+                type="button"
+                onClick={() => onNavigateView('projects')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white border border-white/40 hover:border-white hover:bg-white/10 transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Open Full Projects Page</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
           {/* Quantified Outcomes Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-12 mt-12 border-t border-white/15">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-10 mt-8 border-t border-white/15">
             {AI_OUTCOMES.map((item, idx) => {
               const metricAccent =
                 idx === 0
@@ -421,12 +452,21 @@ export function AiAdvisoryView({ onNavigateView, onStartInquiry }: AiAdvisoryVie
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* 05: Three Clickable Low-Friction Entry Cards */}
+      <AiPortfolioAndRoiSection
+        onNavigateView={onNavigateView}
+        onStartInquiry={onStartInquiry}
+      />
+
+      {/* 07: Three Clickable Low-Friction Entry Cards */}
+      <section className="border-b border-[#D8D1C5] bg-[#ECE7DC]">
+        <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div>
             <SectionHeadingReveal>
               <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3">
-                05 · Ways to Start
+                07 · Ways to Start
               </p>
               <h3 className="font-editorial text-3xl font-bold text-[#111E2E] mb-8">
                 Three low-friction entry points.

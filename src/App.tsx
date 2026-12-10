@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { OverviewBriefModal } from './components/OverviewBriefModal';
 import { PartnerInquirySection } from './components/PartnerInquirySection';
+import { ProjectsView } from './components/ProjectsView';
 import type { ActiveView, InquiryTrack } from './data/perduraData';
 
 export default function App() {
@@ -56,7 +57,7 @@ export default function App() {
           onNavigateView={handleNavigateView}
           onOpenInquiry={() =>
             handleStartInquiry(
-              activeView === 'ai'
+              activeView === 'ai' || activeView === 'projects'
                 ? 'ai-advisory'
                 : activeView === 'cfo'
                 ? 'cfo-services'
@@ -71,6 +72,13 @@ export default function App() {
               onNavigateView={(view) => handleNavigateView(view)}
               onStartInquiry={handleStartInquiry}
               onOpenBrief={() => setBriefOpen(true)}
+            />
+          )}
+
+          {activeView === 'projects' && (
+            <ProjectsView
+              onNavigateView={(view, sectionId) => handleNavigateView(view, sectionId)}
+              onStartInquiry={handleStartInquiry}
             />
           )}
 

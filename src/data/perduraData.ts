@@ -1,4 +1,4 @@
-export type ActiveView = 'capital' | 'ai' | 'cfo';
+export type ActiveView = 'capital' | 'ai' | 'cfo' | 'projects';
 
 export type InquiryTrack =
   | 'founder-succession'
@@ -403,6 +403,242 @@ export const AI_ENGAGEMENT_OPTIONS = [
     ctaLabel: 'Apply for Pilot',
   },
 ];
+
+export type PortfolioCategoryId =
+  | 'all'
+  | 'finance-cfo'
+  | 'pe-underwriting'
+  | 'real-estate'
+  | 'operations-erp'
+  | 'growth-seo';
+
+export interface PortfolioBuildArchetype {
+  id: string;
+  category: Exclude<PortfolioCategoryId, 'all'>;
+  categoryLabel: string;
+  title: string;
+  systemType: string;
+  outcome: string;
+  replaces: string;
+}
+
+export const AI_PORTFOLIO_CATEGORIES: { id: PortfolioCategoryId; label: string }[] = [
+  { id: 'all', label: 'All Systems (75+ Built)' },
+  { id: 'finance-cfo', label: 'CFO & Executive' },
+  { id: 'pe-underwriting', label: 'PE, Lending & Deals' },
+  { id: 'real-estate', label: 'Real Estate & Hospitality' },
+  { id: 'operations-erp', label: 'Vertical ERPs & Logistics' },
+  { id: 'growth-seo', label: 'Growth, SEO & AEO Video' },
+];
+
+export const AI_PORTFOLIO_BUILDS: PortfolioBuildArchetype[] = [
+  {
+    id: 'ceo-cfo-cockpit',
+    category: 'finance-cfo',
+    categoryLabel: 'CFO & Executive',
+    title: 'CEO & CFO Financial Command Centers',
+    systemType: 'SaaS Platform · Live GL Sync',
+    outcome:
+      'Real-time P&L, cash runway, margin variance alerts, and board-ready executive commentary across operating entities.',
+    replaces: 'Fragmented BI tools, manual Excel rollups, and $2k–$5k/mo reporting retainers',
+  },
+  {
+    id: 'tax-spend-ledger',
+    category: 'finance-cfo',
+    categoryLabel: 'CFO & Executive',
+    title: 'Automated Tax, Bookkeeping & Spend Intelligence',
+    systemType: 'Document AI · Audit Ledger',
+    outcome:
+      'Automated invoice/receipt ingestion, corporate card spend anomaly tracking, and tax-ready categorization.',
+    replaces: 'Manual bookkeeping hours and standalone expense-auditing subscriptions',
+  },
+  {
+    id: 'valuation-engine',
+    category: 'finance-cfo',
+    categoryLabel: 'CFO & Executive',
+    title: 'Enterprise Valuation & Scenario Workbench',
+    systemType: 'Financial Modeling · Forecast AI',
+    outcome:
+      'Dynamic multi-year DCF, sensitivity stress-testing, and capital allocation modeling built directly on operating actuals.',
+    replaces: 'Static valuation spreadsheets and external advisory modeling fees',
+  },
+  {
+    id: 'pe-deal-workbench',
+    category: 'pe-underwriting',
+    categoryLabel: 'PE, Lending & Deals',
+    title: 'M&A Deal Workbench & PE Intelligence Portals',
+    systemType: 'Deal Pipeline · Diligence AI',
+    outcome:
+      'Centralized acquisition sourcing, automated CIM/financial extraction, and investment committee underwriting memos.',
+    replaces: 'High-seat-cost deal CRMs and disconnected diligence data rooms',
+  },
+  {
+    id: 'credit-underwriting',
+    category: 'pe-underwriting',
+    categoryLabel: 'PE, Lending & Deals',
+    title: 'Commercial Lending & Cash-Advance Underwriting',
+    systemType: 'Risk Scoring · Origination ERP',
+    outcome:
+      'Automated bank-statement parsing, risk underwriting queues, and multi-party funding portals with instant deal structuring.',
+    replaces: 'Legacy underwriting SaaS licenses and manual analyst review bottlenecks',
+  },
+  {
+    id: 'gov-contracts-family',
+    category: 'pe-underwriting',
+    categoryLabel: 'PE, Lending & Deals',
+    title: 'Government Contract Discovery & Family Office Portals',
+    systemType: 'Opportunity AI · Private Portal',
+    outcome:
+      'Automated RFP/contract opportunity matching alongside private family-office lead flow and asset oversight.',
+    replaces: 'Paid procurement alert feeds and generic investor portal subscriptions',
+  },
+  {
+    id: 'reit-distressed-re',
+    category: 'real-estate',
+    categoryLabel: 'Real Estate & Hospitality',
+    title: 'Property Management, REIT & Distressed Asset Scanners',
+    systemType: 'Asset Discovery · Portfolio Ops',
+    outcome:
+      'Off-market distressed real estate & sale-leaseback sourcing paired with tenant, yield, and facility operations.',
+    replaces: 'Expensive commercial property databases and separate PM software stacks',
+  },
+  {
+    id: 'hospitality-vip',
+    category: 'real-estate',
+    categoryLabel: 'Real Estate & Hospitality',
+    title: 'Hospitality Enhancement & VIP Concierge Platforms',
+    systemType: 'Guest Portal · Service Add-Ons',
+    outcome:
+      'Automated guest upsell portals, VIP itinerary orchestration, and service-tier fulfillment built for hotels and travel.',
+    replaces: 'Per-room hospitality SaaS add-ons taking recurring revenue cuts',
+  },
+  {
+    id: 'showroom-arch-plans',
+    category: 'real-estate',
+    categoryLabel: 'Real Estate & Hospitality',
+    title: 'Interactive Showroom Walkthroughs & Plan Renderers',
+    systemType: 'Visual Experience · Quoting Aid',
+    outcome:
+      'Interactive digital showroom walkthroughs and architectural plan visualization that accelerate buyer decisions.',
+    replaces: 'Static PDF brochures and slow third-party rendering agencies',
+  },
+  {
+    id: 'vertical-erps',
+    category: 'operations-erp',
+    categoryLabel: 'Vertical ERPs & Logistics',
+    title: 'Custom Vertical ERPs & Quoting Engines',
+    systemType: 'Manufacturing · Cold Room · Print · Aviation',
+    outcome:
+      'End-to-end job costing, custom engineering/cold-room quoting, fleet leasing consoles, and specialized inventory control.',
+    replaces: 'Bloated multi-module legacy ERPs and error-prone quoting spreadsheets',
+  },
+  {
+    id: 'freight-supply-b2b',
+    category: 'operations-erp',
+    categoryLabel: 'Vertical ERPs & Logistics',
+    title: 'Freight Dispatch & Factory-Direct B2B Marketplaces',
+    systemType: 'Logistics · Building Supply Direct',
+    outcome:
+      'Live freight routing, wholesale high-intent product sourcing, and direct-from-factory B2B ordering workflows.',
+    replaces: 'Brokerage dispatch software and fragmented vendor ordering portals',
+  },
+  {
+    id: 'insurance-broker-desk',
+    category: 'operations-erp',
+    categoryLabel: 'Vertical ERPs & Logistics',
+    title: 'Insurance Analytics & Operational Command Centers',
+    systemType: 'Broker Intelligence · Task AI',
+    outcome:
+      'Policy & carrier performance dashboards, credit/claims exception routing, and unified daily operator task boards.',
+    replaces: 'Manual carrier spreadsheets and disconnected workflow ticketing tools',
+  },
+  {
+    id: 'seo-aeo-video',
+    category: 'growth-seo',
+    categoryLabel: 'Growth, SEO & AEO Video',
+    title: 'Websites, Technical SEO & AEO Video Accelerators',
+    systemType: 'Web Engineering · Search & Answer Engine',
+    outcome:
+      'Conversion-engineered corporate websites, structured schema SEO, and targeted video libraries built to rank in AI Answer Engines.',
+    replaces: 'Monthly $3k–$7k SEO/web agencies that deliver reports instead of assets',
+  },
+  {
+    id: 'lead-gen-signals',
+    category: 'growth-seo',
+    categoryLabel: 'Growth, SEO & AEO Video',
+    title: 'Automated Lead Engines & Market Signal Desks',
+    systemType: 'Demand AI · Trading & Price Bots',
+    outcome:
+      'High-intent wholesale price finders, outbound lead enrichment pipelines, and real-time market intelligence bots.',
+    replaces: 'Multiple B2B data-enrichment seat licenses and manual prospecting lists',
+  },
+];
+
+export interface EngagementPricingModel {
+  id: 'monthly-retainer' | 'project-specific';
+  badge: string;
+  name: string;
+  pricingLabel: string;
+  tagline: string;
+  idealFor: string;
+  deliverables: string[];
+  ctaLabel: string;
+}
+
+export const AI_PRICING_MODELS: EngagementPricingModel[] = [
+  {
+    id: 'monthly-retainer',
+    badge: 'All-Inclusive Partnership',
+    name: 'Flat Monthly Fee — All AI & Operations Needs',
+    pricingLabel: 'Flat Monthly Fee · Contact to Discuss',
+    tagline:
+      'One predictable monthly partnership combining CFO financial rigor, operations streamlining, custom automation, and growth engineering—designed to pay for itself by replacing software bloat and outside retainers.',
+    idealFor: 'Ideal for companies streamlining multiple workflows, reporting, and SaaS spend',
+    deliverables: [
+      'Continuous workflow audits, custom AI agents & internal portals',
+      'CFO-grade financial visibility, reporting automation & KPI control',
+      'Website development, technical SEO & AEO-accelerating video assets',
+      'Systematic replacement of redundant per-seat SaaS & external agencies',
+    ],
+    ctaLabel: 'Discuss Flat Monthly Fee',
+  },
+  {
+    id: 'project-specific',
+    badge: 'Scoped Delivery',
+    name: 'Project-Specific Builds & Custom Portals',
+    pricingLabel: 'Project-Specific Scope · Contact to Discuss',
+    tagline:
+      'Targeted, fixed-scope delivery when you need a specific custom portal, vertical ERP, underwriting workbench, or bounded 30–90 day AI workflow built cleanly and handed to your team.',
+    idealFor: 'Ideal for standalone portals, M&A/underwriting tools, or focused pilots',
+    deliverables: [
+      'Custom client portals, vertical ERPs, quoting engines & dashboards',
+      'Bounded 30–90 day AI pilot engineered with governance & audit trails',
+      'Website rebuilds, interactive showroom/plan tools & SEO/AEO rollouts',
+      'Full code & workflow ownership without ongoing per-user seat fees',
+    ],
+    ctaLabel: 'Discuss Project Scope',
+  },
+];
+
+export const AI_REPLACEMENT_MATRIX = [
+  {
+    legacyCost: 'Disconnected BI, reporting & dashboard subscriptions ($1,500–$4,000/mo)',
+    perduraSolution: 'Owned CFO & CEO financial portals synced directly to your general ledger',
+  },
+  {
+    legacyCost: 'External web, SEO & content agency retainers ($2,500–$6,000/mo)',
+    perduraSolution: 'High-converting web builds, technical SEO & AEO-accelerating video libraries',
+  },
+  {
+    legacyCost: 'Per-seat quoting, intake, dispatch & workflow SaaS bloat ($1,500–$4,500/mo)',
+    perduraSolution: 'Tailored internal portals & vertical ERPs with zero per-user licensing fees',
+  },
+  {
+    legacyCost: 'Manual close cycles, spreadsheet reconciliations & slow quoting (30–80 hrs/wk)',
+    perduraSolution: 'Governed AI workflows & CFO-grade operational controls that pay for themselves',
+  },
+];
+
 
 export const CFO_CAPABILITIES = [
   {

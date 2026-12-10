@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
+  AI_PORTFOLIO_BUILDS,
   CFO_CAPABILITIES,
   CFO_SCENARIOS,
   type ActiveView,
@@ -81,8 +82,38 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
             </div>
           </motion.div>
 
+          {/* Prominent Hero Highlight: CFO & Financial Intelligence Platforms */}
+          <div className="mt-8 p-4 sm:p-5 bg-white/10 border border-[#D6B084]/50 rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#D6B084] mb-1">
+                Proven Financial &amp; CFO Build Portfolio
+              </p>
+              <p className="text-sm text-[#E2F0EC]">
+                See the live CEO/CFO command centers, tax &amp; spend ledgers, valuation engines,
+                and PE/lending underwriting portals built to replace fragmented BI subscriptions.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="#cfo-platforms"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#102E29] bg-[#D6B084] hover:bg-[#E5C69F] transition-colors rounded-sm whitespace-nowrap shrink-0"
+              >
+                <span>See CFO Platforms Below</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+              <button
+                type="button"
+                onClick={() => onNavigateView('projects')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white border border-white/40 hover:border-white hover:bg-white/10 transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Explore All 75+ Projects</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
           {/* Integration & Deployment Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-12 mt-12 border-t border-white/15">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-10 mt-8 border-t border-white/15">
             <div>
               <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#D6B084] tabular-nums">
                 1-Click Sync
@@ -364,6 +395,80 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
               >
                 <span>Inquire About CFO Services</span>
               </button>
+            </div>
+          </div>
+
+          {/* 03: Proven CFO & Financial Intelligence Platforms */}
+          <div id="cfo-platforms" className="pt-16 mt-16 border-t border-[#D8D1C5] scroll-mt-20">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <SectionHeadingReveal className="max-w-2xl">
+                <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#1B4D45] mb-3">
+                  03 · Proven CFO &amp; Financial Intelligence Platforms
+                </p>
+                <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E]">
+                  Production financial portals built to replace expensive BI &amp; reporting tools.
+                </h2>
+                <p className="text-sm sm:text-base text-[#4A5568] mt-2 leading-relaxed">
+                  Drawing on 20+ years of CFO leadership and 75+ custom builds, these financial
+                  intelligence systems unify live general ledger reporting, valuation, tax/spend
+                  control, and deal underwriting—available via a flat monthly fee or scoped project
+                  build (contact to discuss).
+                </p>
+              </SectionHeadingReveal>
+
+              <button
+                type="button"
+                onClick={() => onNavigateView('projects')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#1B4D45] hover:bg-[#102E29] transition-colors rounded-sm whitespace-nowrap shrink-0 self-start lg:self-auto cursor-pointer"
+              >
+                <span>Open Full Projects Showcase</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {AI_PORTFOLIO_BUILDS.filter(
+                (item) => item.category === 'finance-cfo' || item.category === 'pe-underwriting'
+              ).map((build, idx) => (
+                <article
+                  key={build.id}
+                  className={`p-6 bg-white border border-[#D8D1C5] border-t-4 ${
+                    idx < 3 ? 'border-t-[#1B4D45]' : 'border-t-[#255387]'
+                  } rounded-sm flex flex-col justify-between`}
+                >
+                  <div>
+                    <div className="flex items-center gap-2 text-xs text-[#526071] mb-2">
+                      <span className="font-bold text-[#1B4D45]">{build.categoryLabel}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono text-[11px]">{build.systemType}</span>
+                    </div>
+                    <h3 className="font-editorial text-2xl font-bold text-[#111E2E] leading-snug mb-2.5">
+                      {build.title}
+                    </h3>
+                    <p className="text-sm text-[#4A5568] leading-relaxed mb-5">{build.outcome}</p>
+                  </div>
+
+                  <div className="space-y-3 pt-3.5 border-t border-[#ECE7DC]">
+                    <div className="text-xs text-[#3D4858]">
+                      <span className="font-bold text-[#1B4D45]">Replaces: </span>
+                      <span>{build.replaces}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onStartInquiry(
+                          'cfo-services',
+                          `Interested in CFO / Financial Platform: ${build.title} (Flat monthly fee or project-specific — contact to discuss).`
+                        )
+                      }
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#192736] hover:text-[#1B4D45] transition-colors cursor-pointer"
+                    >
+                      <span>Discuss This Platform</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </div>

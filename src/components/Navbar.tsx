@@ -16,12 +16,17 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
     onNavigateView(view, sectionId);
   };
 
-  const navLinkClass = (isActive: boolean, accent: 'slate' | 'cobalt' | 'emerald' = 'slate') => {
+  const navLinkClass = (
+    isActive: boolean,
+    accent: 'slate' | 'cobalt' | 'emerald' | 'bronze' = 'slate'
+  ) => {
     const activeBorder =
       accent === 'cobalt'
         ? 'text-[#255387] border-[#255387]'
         : accent === 'emerald'
         ? 'text-[#1B4D45] border-[#1B4D45]'
+        : accent === 'bronze'
+        ? 'text-[#9E6330] border-[#9E6330]'
         : 'text-[#192736] border-[#9E6330]';
 
     return `text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b-2 ${
@@ -63,10 +68,10 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
           </button>
           <button
             type="button"
-            onClick={() => handleLinkClick('capital', 'portfolio')}
-            className={`${navLinkClass(false, 'slate')} cursor-pointer`}
+            onClick={() => handleLinkClick('projects')}
+            className={`${navLinkClass(activeView === 'projects', 'bronze')} cursor-pointer`}
           >
-            Portfolio
+            Projects
           </button>
           <button
             type="button"
@@ -133,6 +138,13 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#192736] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
               Portfolio &amp; Ecosystem
+            </button>
+            <button
+              type="button"
+              onClick={() => handleLinkClick('projects')}
+              className="text-left min-h-[44px] px-2 text-base font-medium text-[#9E6330] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
+            >
+              Projects &amp; Platforms
             </button>
             <button
               type="button"
