@@ -87,6 +87,15 @@ export function Footer({ onNavigateView }: FooterProps) {
                   Leadership
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigateView('resources')}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Resources
+                </button>
+              </li>
             </ul>
           </div>
 

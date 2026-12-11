@@ -58,7 +58,7 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
         </button>
 
         {/* Zone 2: 5 concise single-line navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
           <button
             type="button"
             onClick={() => handleLinkClick('capital')}
@@ -94,6 +94,13 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
           >
             Leadership
           </button>
+          <button
+            type="button"
+            onClick={() => handleLinkClick('resources')}
+            className={`${navLinkClass(activeView === 'resources', 'bronze')} cursor-pointer`}
+          >
+            Resources
+          </button>
         </nav>
 
         {/* Zone 3: 1 Primary Action + Mobile Menu Trigger */}
@@ -114,7 +121,7 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#2A3B4C] border border-[#D8D1C5] rounded-sm hover:bg-[#EAE5DA] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-[#2A3B4C] border border-[#D8D1C5] rounded-sm hover:bg-[#EAE5DA] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -123,7 +130,7 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#D8D1C5] bg-[#F4F1EA] px-6 py-4">
+        <div className="lg:hidden border-t border-[#D8D1C5] bg-[#F4F1EA] px-6 py-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             <button
               type="button"
@@ -166,6 +173,13 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#192736] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
               Leadership
+            </button>
+            <button
+              type="button"
+              onClick={() => handleLinkClick('resources')}
+              className="text-left min-h-[44px] px-2 text-base font-medium text-[#192736] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
+            >
+              Resources
             </button>
             <div className="pt-3 mt-2 border-t border-[#D8D1C5]">
               <button

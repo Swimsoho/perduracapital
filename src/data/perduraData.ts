@@ -1,4 +1,4 @@
-export type ActiveView = 'home' | 'capital' | 'ai' | 'cfo' | 'projects';
+export type ActiveView = 'home' | 'capital' | 'ai' | 'cfo' | 'projects' | 'resources';
 
 export type InquiryTrack =
   | 'founder-succession'

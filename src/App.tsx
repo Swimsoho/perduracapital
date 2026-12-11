@@ -12,15 +12,17 @@ import { Footer } from './components/Footer';
 import { HomeView } from './components/HomeView';
 import { Navbar } from './components/Navbar';
 import { OverviewBriefModal } from './components/OverviewBriefModal';
+import { ResourcesView } from './components/ResourcesView';
 import { PartnerInquirySection } from './components/PartnerInquirySection';
 import { ProjectsView } from './components/ProjectsView';
 import type { ActiveView, InquiryTrack } from './data/perduraData';
-import { ROUTES, SITE_URL, viewFromPath } from './data/routes';
+import { ROUTES, SITE_URL, articleFromPath, articlePath, articleTitle, viewFromPath } from './data/routes';
 
 const BRIEF_HASH = 'overview-brief';
 
 export default function App() {
   const [activeView, setActiveView] = useState<ActiveView>(() => viewFromPath(location.pathname));
+  const [article, setArticle] = useState(() => articleFromPath(location.pathname));
   const [inquiryTrack, setInquiryTrack] = useState<InquiryTrack>('founder-succession');
   const [prefilledNote, setPrefilledNote] = useState('');
   const [briefOpen, setBriefOpen] = useState(() => location.hash.slice(1) === BRIEF_HASH);
@@ -28,6 +30,7 @@ export default function App() {
   // The address bar is the source of truth: page from the path, section/modal from the hash.
   const syncFromLocation = () => {
     setActiveView(viewFromPath(location.pathname));
+    setArticle(articleFromPath(location.pathname));
     const id = decodeURIComponent(location.hash.slice(1));
     setBriefOpen(id === BRIEF_HASH);
     if (id === BRIEF_HASH) return;
@@ -53,11 +56,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const { path, title, description } = ROUTES[activeView];
+    const { path, title, description } = article
+      ? { path: articlePath(article), title: articleTitle(article), description: article.description }
+      : ROUTES[activeView];
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE_URL + path);
-  }, [activeView]);
+  }, [activeView, article]);
 
   const handleNavigateView = (view: ActiveView, sectionId?: string) =>
     go(ROUTES[view].path + (sectionId ? `#${sectionId}` : ''));
@@ -122,6 +127,14 @@ export default function App() {
             <CfoServicesView
               onNavigateView={(view) => handleNavigateView(view)}
               onStartInquiry={handleStartInquiry}
+            />
+          )}
+
+          {activeView === 'resources' && (
+            <ResourcesView
+              article={article}
+              onNavigate={go}
+              onNavigateView={handleNavigateView}
             />
           )}
 
