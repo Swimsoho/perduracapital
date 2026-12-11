@@ -2,6 +2,7 @@
 // Each video is an HTML page animated with CSS; Playwright steps through it
 // frame by frame and ffmpeg encodes the frames, so output is deterministic.
 // Run: node scripts/resource-videos.mjs [file-name]   (needs playwright and ffmpeg installed)
+// Sound: narration takes and the music bed live in scripts/audio.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,43 +23,44 @@ const LOGO = pathToFileURL(
 ).href;
 const FPS = 30;
 
-const end = { type: 'end', dur: 4 };
+// vo: [start, end] seconds of this scene's line in scripts/audio/<file>.mp3 (one narration take per video).
+const end = (vo) => ({ type: 'end', dur: 4.5, vo });
 const VIDEOS = [
   {
     file: 'permanent-capital',
     scenes: [
-      { type: 'title', bg: IMG.stone, dur: 4.5, kicker: 'Perdura Capital', h: 'Permanent Capital, Explained' },
-      { bg: IMG.board, dur: 5.5, h: 'Most private equity runs on a clock.', sub: 'A fund has a fixed life. Every company it buys must eventually be sold.' },
-      { bg: IMG.stone, dur: 5.5, h: 'Permanent capital has no clock.', sub: 'No fund deadline. No forced exit. Ownership measured in decades.' },
-      { bg: IMG.craft, dur: 7, kicker: 'What that changes', points: ['Decisions judged on long-term cash flow', 'Earnings reinvested in people, systems, and equipment', 'Conservative debt that survives a hard year'] },
-      { bg: IMG.estate, dur: 5.5, h: 'Built for owners who care what happens next.', sub: 'Your name, your team, and your customers stay whole.' },
-      end,
+      { type: 'title', bg: IMG.stone, dur: 4, vo: [0, 2.3], kicker: 'Perdura Capital', h: 'Permanent Capital, Explained' },
+      { bg: IMG.board, dur: 8.4, vo: [2.6, 9.55], h: 'Most private equity runs on a clock.', sub: 'A fund has a fixed life. Every company it buys must eventually be sold.' },
+      { bg: IMG.stone, dur: 6, vo: [9.95, 14.4], h: 'Permanent capital has no clock.', sub: 'No fund deadline. No forced exit. Ownership measured in decades.' },
+      { bg: IMG.craft, dur: 8.7, vo: [14.9, 22.1], kicker: 'What that changes', points: ['Decisions judged on long-term cash flow', 'Earnings reinvested in people, systems, and equipment', 'Conservative debt that survives a hard year'] },
+      { bg: IMG.estate, dur: 5, vo: [22.4, 25.15], h: 'Built for owners who care what happens next.', sub: 'Your name, your team, and your customers stay whole.' },
+      end([25.65, 26.75]),
     ],
   },
   {
     file: 'three-disciplines',
     scenes: [
-      { type: 'title', bg: IMG.stone, dur: 4.5, kicker: 'Perdura Capital', h: 'Three Disciplines of Capital' },
-      { bg: IMG.craft, dur: 6, kicker: '01 · Equity', h: 'Permanent stakes in essential businesses.', sub: 'Majority or minority. Management stays. No exit timeline.' },
-      { bg: IMG.estate, dur: 6, kicker: '02 · Real Estate', h: 'Income-producing property, sourced off-market.', sub: 'Underwritten for steady yield and capital preservation.' },
-      { bg: IMG.stone, dur: 6, kicker: '03 · Lending', h: 'Private credit fitted to the business.', sub: 'Senior and subordinated debt, and bridge facilities.' },
-      { bg: IMG.board, dur: 5.5, h: 'One patient balance sheet.', sub: 'Three ways to back enduring operators.' },
-      end,
+      { type: 'title', bg: IMG.stone, dur: 4, vo: [0, 1.55], kicker: 'Perdura Capital', h: 'Three Disciplines of Capital' },
+      { bg: IMG.craft, dur: 8, vo: [2.2, 8.75], kicker: '01 · Equity', h: 'Permanent stakes in essential businesses.', sub: 'Majority or minority. Management stays. No exit timeline.' },
+      { bg: IMG.estate, dur: 8, vo: [9.6, 16], kicker: '02 · Real Estate', h: 'Income-producing property, sourced off-market.', sub: 'Underwritten for steady yield and capital preservation.' },
+      { bg: IMG.stone, dur: 7.3, vo: [16.9, 22.65], kicker: '03 · Lending', h: 'Private credit fitted to the business.', sub: 'Senior and subordinated debt, and bridge facilities.' },
+      { bg: IMG.board, dur: 5.6, vo: [23.45, 27.4], h: 'One patient balance sheet.', sub: 'Three ways to back enduring operators.' },
+      end([27.85, 28.9]),
     ],
   },
   {
     file: 'power-of-patience',
     scenes: [
-      { type: 'title', bg: IMG.board, dur: 4.5, kicker: 'Perdura Capital', h: 'The Power of Patience' },
-      { bg: IMG.stone, dur: 5.5, h: 'Compounding rewards the owner who stays.', sub: 'The same return, held for longer, produces a very different result.' },
+      { type: 'title', bg: IMG.board, dur: 4, vo: [0, 1.65], kicker: 'Perdura Capital', h: 'The Power of Patience' },
+      { bg: IMG.stone, dur: 5, vo: [2.45, 5.25], h: 'Compounding rewards the owner who stays.', sub: 'The same return, held for longer, produces a very different result.' },
       {
-        type: 'chart', dur: 9, kicker: 'Illustration', h: '$1.0M compounding at 10% a year',
-        // 1.1^5, 1.1^15, 1.1^25
-        bars: [['5 years', 1.61], ['15 years', 4.18], ['25 years', 10.83]],
+        type: 'chart', dur: 14.4, vo: [6.26, 18.95], kicker: 'Illustration', h: '$1.0M compounding at 10% a year',
+        // 1.1^5, 1.1^15, 1.1^25; third value is when the bar rises, timed to the narration
+        bars: [['5 years', 1.61, 3.9], ['15 years', 4.18, 7.6], ['25 years', 10.83, 10.6]],
         note: 'Arithmetic illustration only. Not a forecast or a statement of any actual return.',
       },
-      { bg: IMG.estate, dur: 5.5, h: 'Time is the advantage.', sub: 'Permanent capital is structured to use it.' },
-      end,
+      { bg: IMG.estate, dur: 5.5, vo: [19.76, 23.8], h: 'Time is the advantage.', sub: 'Permanent capital is structured to use it.' },
+      end([24.55, 25.6]),
     ],
   },
 ];
@@ -113,9 +115,9 @@ function html(video) {
     } else if (s.type === 'chart') {
       const max = Math.max(...s.bars.map((b) => b[1]));
       inner = `<div class="body"><div class="rule" ${at(0.3)}></div><div class="kicker rise" ${at(0.4)}>${esc(s.kicker)}</div><h1 class="rise" ${at(0.6)}>${esc(s.h)}</h1><div class="bars">${s.bars
-        .map(([, v], j) => {
+        .map(([, v, t]) => {
           const h = Math.round((v / max) * 285);
-          return `<div class="col"><div class="val rise" style="bottom:${h + 8}px;animation-delay:${(start + 2.2 + j * 1.2).toFixed(2)}s">$${v.toFixed(2)}M</div><div class="bar" style="height:${h}px;animation-delay:${(start + 1.4 + j * 1.2).toFixed(2)}s"></div></div>`;
+          return `<div class="col"><div class="val rise" style="bottom:${h + 8}px;animation-delay:${(start + t + 0.9).toFixed(2)}s">$${v.toFixed(2)}M</div><div class="bar" style="height:${h}px;animation-delay:${(start + t).toFixed(2)}s"></div></div>`;
         })
         .join('')}</div><div class="labels">${s.bars.map(([l]) => `<span>${esc(l)}</span>`).join('')}</div><div class="note rise" ${at(1.2)}>${esc(s.note)}</div></div>`;
     } else {
@@ -138,6 +140,28 @@ function html(video) {
 }
 
 fs.mkdirSync(out, { recursive: true });
+
+// Narration (input 1) is cut per scene and starts VO_LEAD after the scene does; music (input 2,
+// "Romantic Inspiration" by Rafael Krux, CC0 via FreePD) sits underneath and ducks while the voice speaks.
+const audio = path.join(root, 'scripts/audio');
+const VO_LEAD = 0.7;
+function mix(scenes, total) {
+  let start = 0;
+  const clips = scenes.map((s, i) => {
+    const [a, b] = s.vo;
+    if (b - a + VO_LEAD + 0.3 > s.dur) throw new Error(`scene ${i}: narration (${(b - a).toFixed(1)}s) does not fit in ${s.dur}s`);
+    const clip = `[1:a]atrim=${a}:${b},asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=${(b - a - 0.08).toFixed(2)}:d=0.08,adelay=${Math.round((start + VO_LEAD) * 1000)}:all=1[v${i}]`;
+    start += s.dur;
+    return clip;
+  });
+  return [
+    ...clips,
+    `${scenes.map((_, i) => `[v${i}]`).join('')}amix=inputs=${scenes.length}:normalize=0,apad=whole_dur=${total},asplit[vo][key]`,
+    `[2:a]atrim=0:${total},volume=0.42,afade=t=in:d=1.5,afade=t=out:st=${total - 3}:d=3[bed]`,
+    `[bed][key]sidechaincompress=threshold=0.02:ratio=6:attack=150:release=900[duck]`,
+    `[vo][duck]amix=inputs=2:normalize=0,alimiter=limit=0.79:level=0[a]`,
+  ].join(';');
+}
 const proxy = process.env.HTTPS_PROXY;
 const browser = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
 // Optional argument: render one video by file name.
@@ -166,6 +190,8 @@ for (const video of VIDEOS.filter((v) => !process.argv[2] || v.file === process.
   const ff = spawn(
     'ffmpeg',
     ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
+      '-i', path.join(audio, `${video.file}.mp3`), '-i', path.join(audio, 'music.mp3'),
+      '-filter_complex', mix(video.scenes, total), '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '160k', '-t', String(total),
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
       path.join(out, `${video.file}.mp4`)],
     { stdio: ['pipe', 'inherit', 'inherit'] },
