@@ -4,7 +4,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {defineConfig} from 'vite';
-import {ROUTES, SITE_URL} from './src/data/routes';
+import {ARTICLES, ARTICLES_PUBLISHED, articleHtml} from './src/data/articles';
+import {ROUTES, SITE_URL, articlePath, articleTitle} from './src/data/routes';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -43,7 +44,37 @@ export default defineConfig(() => {
           const distDir = path.resolve(currentDir, 'dist');
           const shell = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
           const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-          const routes = Object.values(ROUTES);
+          // Article pages also carry their full text and Article structured data,
+          // so the content is in the HTML before JavaScript runs.
+          const routes: {path: string; title: string; description: string; body?: string; head?: string}[] = [
+            ...Object.values(ROUTES).map((r) =>
+              r === ROUTES.resources
+                ? {
+                    ...r,
+                    body:
+                      `<h1>Resources</h1><ul>` +
+                      ARTICLES.map((a) => `<li><a href="${articlePath(a)}">${esc(a.title)}</a></li>`).join('') +
+                      `</ul>`,
+                  }
+                : r,
+            ),
+            ...ARTICLES.map((a) => ({
+              path: articlePath(a),
+              title: articleTitle(a),
+              description: a.description,
+              body: articleHtml(a),
+              head: `<script type="application/ld+json">${JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'Article',
+                headline: a.title,
+                description: a.description,
+                datePublished: ARTICLES_PUBLISHED,
+                mainEntityOfPage: SITE_URL + articlePath(a),
+                author: {'@type': 'Organization', name: 'Perdura Capital', url: SITE_URL},
+                publisher: {'@type': 'Organization', name: 'Perdura Capital', url: SITE_URL},
+              }).replace(/</g, '\\u003c')}</script>`,
+            })),
+          ];
           for (const route of routes) {
             if (route.path === '/') {
               continue;
@@ -57,6 +88,12 @@ export default defineConfig(() => {
               [/(<meta property="og:url" content=")[^"]*/, `$1${SITE_URL}${route.path}`],
             ];
             let html = shell;
+            if (route.body) {
+              swaps.push([/<div id="root"><\/div>/, `<div id="root">${route.body.replace(/\$/g, '$$$$')}</div>`]);
+            }
+            if (route.head) {
+              swaps.push([/<\/head>/, `${route.head.replace(/\$/g, '$$$$')}</head>`]);
+            }
             for (const [pattern, replacement] of swaps) {
               if (!pattern.test(html)) {
                 throw new Error(`per-route-html: ${pattern} not found in index.html`);

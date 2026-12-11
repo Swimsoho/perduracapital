@@ -1,3 +1,4 @@
+import { ARTICLES, type Article } from './articles';
 import type { ActiveView } from './perduraData';
 
 export const SITE_URL = 'https://www.perduracapital.com';
@@ -35,9 +36,25 @@ export const ROUTES: Record<ActiveView, { path: string; title: string; descripti
     description:
       'Perdura CFO delivers executive financial intelligence and fractional CFO stewardship: real-time P&L visibility, scenario forecasts, and an AI-ready data foundation.',
   },
+  resources: {
+    path: '/resources',
+    title: 'Resources: Guides & Videos on Capital, Real Estate, Lending & AI — Perdura Capital',
+    description:
+      'Plain-English guides and short videos from Perdura Capital on permanent capital, founder succession, commercial real estate, private credit, valuation, AI, and CFO services.',
+  },
 };
 
+// Every article is its own page under /resources/<slug>.
+export const articlePath = (a: Article) => `${ROUTES.resources.path}/${a.slug}`;
+export const articleTitle = (a: Article) => `${a.title} — Perdura Capital`;
+
+const trim = (pathname: string) => pathname.replace(/\/+$/, '') || '/';
+
+export const articleFromPath = (pathname: string): Article | undefined =>
+  ARTICLES.find((a) => articlePath(a) === trim(pathname));
+
 export const viewFromPath = (pathname: string): ActiveView => {
-  const path = pathname.replace(/\/+$/, '') || '/';
+  const path = trim(pathname);
+  if (path.startsWith(ROUTES.resources.path + '/')) return 'resources';
   return (Object.keys(ROUTES) as ActiveView[]).find((v) => ROUTES[v].path === path) ?? 'home';
 };
