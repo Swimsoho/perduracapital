@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { AiAdvisoryView } from './components/AiAdvisoryView';
 import { CapitalOverview } from './components/CapitalOverview';
@@ -14,39 +14,65 @@ import { OverviewBriefModal } from './components/OverviewBriefModal';
 import { PartnerInquirySection } from './components/PartnerInquirySection';
 import { ProjectsView } from './components/ProjectsView';
 import type { ActiveView, InquiryTrack } from './data/perduraData';
+import { ROUTES, SITE_URL, viewFromPath } from './data/routes';
+
+const BRIEF_HASH = 'overview-brief';
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ActiveView>('capital');
+  const [activeView, setActiveView] = useState<ActiveView>(() => viewFromPath(location.pathname));
   const [inquiryTrack, setInquiryTrack] = useState<InquiryTrack>('founder-succession');
   const [prefilledNote, setPrefilledNote] = useState('');
-  const [briefOpen, setBriefOpen] = useState(false);
+  const [briefOpen, setBriefOpen] = useState(() => location.hash.slice(1) === BRIEF_HASH);
 
-  const handleNavigateView = (view: ActiveView, sectionId?: string) => {
-    setActiveView(view);
-
-    if (sectionId) {
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          const el = document.getElementById(sectionId);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }, 40);
-      });
-    } else {
+  // The address bar is the source of truth: page from the path, section/modal from the hash.
+  const syncFromLocation = () => {
+    setActiveView(viewFromPath(location.pathname));
+    const id = decodeURIComponent(location.hash.slice(1));
+    setBriefOpen(id === BRIEF_HASH);
+    if (id === BRIEF_HASH) return;
+    if (!id) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
+    // Wait for the target page to render before scrolling to its section.
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 40);
   };
+
+  const go = (url: string) => {
+    if (url !== location.pathname + location.hash) history.pushState(null, '', url);
+    syncFromLocation();
+  };
+
+  useEffect(() => {
+    if (location.hash) syncFromLocation(); // deep link to a section
+    window.addEventListener('popstate', syncFromLocation);
+    return () => window.removeEventListener('popstate', syncFromLocation);
+  }, []);
+
+  useEffect(() => {
+    const { path, title, description } = ROUTES[activeView];
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE_URL + path);
+  }, [activeView]);
+
+  const handleNavigateView = (view: ActiveView, sectionId?: string) =>
+    go(ROUTES[view].path + (sectionId ? `#${sectionId}` : ''));
 
   const handleStartInquiry = (track: InquiryTrack, note?: string) => {
     setInquiryTrack(track);
     if (note) {
       setPrefilledNote(note);
     }
-    const partnerEl = document.getElementById('partner');
-    if (partnerEl) {
-      partnerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    go(`${location.pathname}#partner`);
+  };
+
+  const openBrief = () => go(`${location.pathname}#${BRIEF_HASH}`);
+  const closeBrief = () => {
+    history.pushState(null, '', location.pathname);
+    setBriefOpen(false);
   };
 
   return (
@@ -71,7 +97,7 @@ export default function App() {
             <CapitalOverview
               onNavigateView={(view) => handleNavigateView(view)}
               onStartInquiry={handleStartInquiry}
-              onOpenBrief={() => setBriefOpen(true)}
+              onOpenBrief={openBrief}
             />
           )}
 
@@ -100,13 +126,13 @@ export default function App() {
             selectedTrack={inquiryTrack}
             prefilledNote={prefilledNote}
             onTrackChange={setInquiryTrack}
-            onOpenBrief={() => setBriefOpen(true)}
+            onOpenBrief={openBrief}
           />
         </main>
 
         <Footer onNavigateView={handleNavigateView} />
 
-        <OverviewBriefModal open={briefOpen} onClose={() => setBriefOpen(false)} />
+        <OverviewBriefModal open={briefOpen} onClose={closeBrief} />
       </div>
     </MotionConfig>
   );

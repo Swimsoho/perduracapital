@@ -117,10 +117,7 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
 
   const jumpToCatalog = (category: PortfolioCategoryId) => {
     setActiveCategory(category);
-    const el = document.getElementById('projects-catalog');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    onNavigateView('projects', 'projects-catalog');
   };
 
   return (

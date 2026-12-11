@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {defineConfig} from 'vite';
+import {ROUTES, SITE_URL} from './src/data/routes';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -28,6 +29,52 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+        },
+      },
+      // Writes one HTML file per page (own title, description, canonical URL)
+      // plus sitemap.xml and robots.txt, so every page URL is indexable.
+      {
+        name: 'per-route-html',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(currentDir, 'dist');
+          const shell = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+          const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+          const routes = Object.values(ROUTES);
+          for (const route of routes) {
+            if (route.path === '/') {
+              continue;
+            }
+            const swaps: [RegExp, string][] = [
+              [/<title>[^<]*<\/title>/, `<title>${esc(route.title)}</title>`],
+              [/(<meta name="description" content=")[^"]*/, `$1${esc(route.description)}`],
+              [/(<meta property="og:title" content=")[^"]*/, `$1${esc(route.title)}`],
+              [/(<meta property="og:description" content=")[^"]*/, `$1${esc(route.description)}`],
+              [/(<link rel="canonical" href=")[^"]*/, `$1${SITE_URL}${route.path}`],
+              [/(<meta property="og:url" content=")[^"]*/, `$1${SITE_URL}${route.path}`],
+            ];
+            let html = shell;
+            for (const [pattern, replacement] of swaps) {
+              if (!pattern.test(html)) {
+                throw new Error(`per-route-html: ${pattern} not found in index.html`);
+              }
+              html = html.replace(pattern, replacement);
+            }
+            fs.mkdirSync(path.join(distDir, route.path), {recursive: true});
+            fs.writeFileSync(path.join(distDir, route.path, 'index.html'), html);
+          }
+          const urls = routes.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`).join('\n');
+          fs.writeFileSync(
+            path.join(distDir, 'sitemap.xml'),
+            `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+          );
+          fs.writeFileSync(
+            path.join(distDir, 'robots.txt'),
+            `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+          );
         },
       },
     ],
