@@ -1,4 +1,4 @@
-export type ActiveView = 'capital' | 'ai' | 'cfo' | 'projects';
+export type ActiveView = 'home' | 'capital' | 'ai' | 'cfo' | 'projects';
 
 export type InquiryTrack =
   | 'founder-succession'
@@ -765,6 +765,10 @@ export interface CapitalFocusArea {
   accentColor: string;
   inquiryTrack: InquiryTrack;
   targetView?: ActiveView;
+  // Set on the three capital disciplines: anchor id and long-form copy for the Capital page.
+  slug?: string;
+  detail?: string;
+  focus?: string[];
 }
 
 export const CAPITAL_FOCUS_AREAS: CapitalFocusArea[] = [
@@ -779,6 +783,15 @@ export const CAPITAL_FOCUS_AREAS: CapitalFocusArea[] = [
     highlights: ['Multi-decade hold horizon', 'Founder & management alignment'],
     accentColor: '#2A3B4C',
     inquiryTrack: 'founder-succession',
+    slug: 'equity',
+    detail:
+      'We take permanent majority and strategic minority positions in essential mid-market operating companies: businesses with durable cash flows, loyal customers, and defensible market positions. Free from fixed fund timelines, we hold for decades, keep management in place, and reinvest earnings into talent, systems, and competitive advantage.',
+    focus: [
+      'Founder succession and ownership transitions',
+      'Majority control or strategic minority stakes',
+      'Industrial, commercial, and professional-sector operators',
+      'No forced exit timeline',
+    ],
   },
   {
     index: '02',
@@ -791,6 +804,15 @@ export const CAPITAL_FOCUS_AREAS: CapitalFocusArea[] = [
     highlights: ['Off-market asset sourcing', 'Inflation-resilient cash flow'],
     accentColor: '#1B4D45',
     inquiryTrack: 'institutional-investor',
+    slug: 'real-estate',
+    detail:
+      'Through Perdura Real Estate we acquire income-producing commercial, industrial, and operating-partner properties, sourced selectively and largely off-market. Each asset is underwritten for steady yield, capital preservation, and long-term appreciation, and complements our operating company portfolio.',
+    focus: [
+      'Off-market, relationship-sourced acquisitions',
+      'Commercial, industrial, and operating-partner properties',
+      'Underwritten for yield and capital preservation',
+      'Long-term hold with inflation-resilient cash flow',
+    ],
   },
   {
     index: '03',
@@ -803,6 +825,15 @@ export const CAPITAL_FOCUS_AREAS: CapitalFocusArea[] = [
     highlights: ['Flexible debt structuring', 'Institutional banking network'],
     accentColor: '#9E6330',
     inquiryTrack: 'institutional-investor',
+    slug: 'lending',
+    detail:
+      'We provide tailored private credit to enduring operators and sponsors: senior and subordinated debt participation, bridge facilities, and structured capital solutions, supported by an institutional banking network. Each structure is fitted to the business rather than forced from a template.',
+    focus: [
+      'Senior and subordinated debt participation',
+      'Bridge facilities',
+      'Flexible, business-specific structuring',
+      'Commercial banking alignment',
+    ],
   },
   {
     index: '04',

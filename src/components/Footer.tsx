@@ -39,13 +39,13 @@ export function Footer({ onNavigateView }: FooterProps) {
                   onClick={() => onNavigateView('capital')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  Capital &amp; Philosophy
+                  Capital: Equity, Real Estate &amp; Lending
                 </button>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigateView('capital', 'portfolio')}
+                  onClick={() => onNavigateView('home', 'portfolio')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Portfolio &amp; Architecture
@@ -81,7 +81,7 @@ export function Footer({ onNavigateView }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigateView('capital', 'leadership')}
+                  onClick={() => onNavigateView('home', 'leadership')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Leadership
