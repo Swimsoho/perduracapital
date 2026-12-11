@@ -6,9 +6,10 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { AiAdvisoryView } from './components/AiAdvisoryView';
-import { CapitalOverview } from './components/CapitalOverview';
+import { CapitalView } from './components/CapitalView';
 import { CfoServicesView } from './components/CfoServicesView';
 import { Footer } from './components/Footer';
+import { HomeView } from './components/HomeView';
 import { Navbar } from './components/Navbar';
 import { OverviewBriefModal } from './components/OverviewBriefModal';
 import { PartnerInquirySection } from './components/PartnerInquirySection';
@@ -93,13 +94,15 @@ export default function App() {
         />
 
         <main className="flex-1">
-          {activeView === 'capital' && (
-            <CapitalOverview
-              onNavigateView={(view) => handleNavigateView(view)}
+          {activeView === 'home' && (
+            <HomeView
+              onNavigateView={handleNavigateView}
               onStartInquiry={handleStartInquiry}
               onOpenBrief={openBrief}
             />
           )}
+
+          {activeView === 'capital' && <CapitalView onStartInquiry={handleStartInquiry} />}
 
           {activeView === 'projects' && (
             <ProjectsView

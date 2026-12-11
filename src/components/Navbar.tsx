@@ -42,7 +42,7 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
         {/* Zone 1: Brand Lockup using official transparent two-tone Perdura Capital mark + wordmark */}
         <button
           type="button"
-          onClick={() => handleLinkClick('capital')}
+          onClick={() => handleLinkClick('home')}
           className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2A3B4C]"
           aria-label="Perdura Capital Home"
         >
@@ -89,7 +89,7 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
           </button>
           <button
             type="button"
-            onClick={() => handleLinkClick('capital', 'leadership')}
+            onClick={() => handleLinkClick('home', 'leadership')}
             className={`${navLinkClass(false, 'slate')} cursor-pointer`}
           >
             Leadership
@@ -130,11 +130,11 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
               onClick={() => handleLinkClick('capital')}
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#192736] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
-              Capital &amp; Philosophy
+              Capital
             </button>
             <button
               type="button"
-              onClick={() => handleLinkClick('capital', 'portfolio')}
+              onClick={() => handleLinkClick('home', 'portfolio')}
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#192736] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
               Portfolio &amp; Ecosystem
@@ -162,7 +162,7 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
             </button>
             <button
               type="button"
-              onClick={() => handleLinkClick('capital', 'leadership')}
+              onClick={() => handleLinkClick('home', 'leadership')}
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#192736] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
               Leadership

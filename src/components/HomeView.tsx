@@ -2,22 +2,19 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, FileText, Landmark } from 'lucide-react';
 import {
-  ACQUISITION_CRITERIA,
   BRAND_ENTITIES,
   CAPITAL_FOCUS_AREAS,
   CORE_PHILOSOPHY_PILLARS,
-  FOUNDER_ALIGNMENT_POINTS,
   LEADERSHIP_TEAM,
   type ActiveView,
   type InquiryTrack,
 } from '../data/perduraData';
-import { CompoundingHorizonChart } from './DataVisualizations';
 import { EcosystemVisualArchitecture } from './EcosystemVisualArchitecture';
 import { EditorialImage } from './EditorialImage';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
-interface CapitalOverviewProps {
-  onNavigateView: (view: ActiveView) => void;
+interface HomeViewProps {
+  onNavigateView: (view: ActiveView, sectionId?: string) => void;
   onStartInquiry: (track: InquiryTrack, note?: string) => void;
   onOpenBrief: () => void;
 }
@@ -99,18 +96,15 @@ const TEAM_CREST_COLORS = [
   'bg-[#9E6330] text-[#FAF8F4]',
 ];
 
-export function CapitalOverview({
+export function HomeView({
   onNavigateView,
   onStartInquiry,
   onOpenBrief,
-}: CapitalOverviewProps) {
+}: HomeViewProps) {
   const [selectedPillarIdx, setSelectedPillarIdx] = useState(0);
-  const [mandateTab, setMandateTab] = useState<'criteria' | 'founders'>('criteria');
 
   const activePillar = CORE_PHILOSOPHY_PILLARS[selectedPillarIdx];
   const activeStyle = PILLAR_PALETTE[selectedPillarIdx];
-  const mandateItems =
-    mandateTab === 'criteria' ? ACQUISITION_CRITERIA : FOUNDER_ALIGNMENT_POINTS;
 
   return (
     <div>
@@ -386,16 +380,10 @@ export function CapitalOverview({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {CAPITAL_FOCUS_AREAS.map((area) => {
-              const handleAreaClick = () => {
-                if (area.targetView) {
-                  onNavigateView(area.targetView);
-                } else {
-                  onStartInquiry(
-                    area.inquiryTrack,
-                    `Inquiry regarding ${area.title}: ${area.subtitle}.`
-                  );
-                }
-              };
+              const handleAreaClick = () =>
+                area.targetView
+                  ? onNavigateView(area.targetView)
+                  : onNavigateView('capital', area.slug);
 
               return (
                 <motion.div
@@ -464,7 +452,7 @@ export function CapitalOverview({
                       className="flex items-center justify-between pt-2 text-xs font-bold"
                       style={{ color: area.accentColor }}
                     >
-                      <span>{area.targetView ? 'Explore Advisory & CFO' : 'Discuss Mandate'}</span>
+                      <span>{area.targetView ? 'Explore Advisory & CFO' : 'Explore on Capital'}</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                     </div>
                   </div>
@@ -475,106 +463,13 @@ export function CapitalOverview({
         </div>
       </section>
 
-      {/* Section 02: Investment Mandate + Compounding Data Visualization */}
-      <section className="border-b border-[#D8D1C5] bg-[#F4F1EA]">
-        <div className="max-w-[1200px] mx-auto px-6 py-20">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#D8D1C5]">
-            <SectionHeadingReveal className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3">
-                02 · Investment Mandate &amp; Compounding Thesis
-              </p>
-              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#111E2E] leading-tight">
-                Structured for permanence, built around owners.
-              </h2>
-              <p className="text-base text-[#4A5568] leading-relaxed mt-3">
-                We deliberately avoid financial engineering, hype, and short-term flips—focusing on
-                businesses with enduring fundamentals and uninterrupted multi-decade compounding.
-              </p>
-            </SectionHeadingReveal>
-
-            <div
-              role="tablist"
-              aria-label="Investment mandate perspective"
-              className="inline-flex items-center p-1 bg-white border border-[#D8D1C5] rounded-sm shrink-0 self-start lg:self-auto"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mandateTab === 'criteria'}
-                onClick={() => setMandateTab('criteria')}
-                className={`px-4 py-2 text-xs font-semibold rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-                  mandateTab === 'criteria'
-                    ? 'bg-[#2A3B4C] text-[#FAF8F4]'
-                    : 'text-[#4A5568] hover:text-[#111E2E]'
-                }`}
-              >
-                What We Look For
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mandateTab === 'founders'}
-                onClick={() => setMandateTab('founders')}
-                className={`px-4 py-2 text-xs font-semibold rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-                  mandateTab === 'founders'
-                    ? 'bg-[#1B4D45] text-[#FAF8F4]'
-                    : 'text-[#4A5568] hover:text-[#1B4D45]'
-                }`}
-              >
-                Why Founders Choose Perdura
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 items-start">
-            <div className="lg:col-span-6 grid grid-cols-1 gap-4">
-              {mandateItems.map((item, idx) => {
-                const accentClass =
-                  mandateTab === 'criteria'
-                    ? idx % 2 === 0
-                      ? 'border-t-[#2A3B4C] text-[#2A3B4C]'
-                      : 'border-t-[#255387] text-[#255387]'
-                    : idx % 2 === 0
-                    ? 'border-t-[#1B4D45] text-[#1B4D45]'
-                    : 'border-t-[#9E6330] text-[#9E6330]';
-
-                return (
-                  <div
-                    key={item.index}
-                    className={`p-5 bg-white border border-[#D8D1C5] border-t-4 rounded-sm ${accentClass.split(' ')[0]}`}
-                  >
-                    <div className="flex gap-3.5">
-                      <span
-                        className={`font-mono text-sm font-bold tabular-nums pt-0.5 shrink-0 ${accentClass.split(' ')[1]}`}
-                      >
-                        {item.index}
-                      </span>
-                      <div>
-                        <h3 className="font-editorial text-xl font-bold text-[#111E2E] mb-1">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm leading-relaxed text-[#4A5568]">{item.detail}</p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="lg:col-span-6">
-              <CompoundingHorizonChart />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 03: Offerings Visual Architecture & Brand Entities */}
+      {/* Section 02: Offerings Visual Architecture & Brand Entities */}
       <section id="portfolio" className="border-b border-[#D8D1C5] bg-[#ECE7DC]">
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <SectionHeadingReveal className="max-w-2xl">
               <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3">
-                03 · Offerings &amp; Brand Architecture
+                02 · Offerings &amp; Brand Architecture
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#111E2E] leading-tight">
                 Clear offerings unified by permanent stewardship.
@@ -695,14 +590,14 @@ export function CapitalOverview({
         </div>
       </section>
 
-      {/* Section 04: Operational Advantage & Values */}
+      {/* Section 03: Operational Advantage & Values */}
       <section className="border-b border-[#D8D1C5] bg-white">
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-6">
               <SectionHeadingReveal>
                 <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#255387] mb-3">
-                  04 · Our Advantage &amp; Values
+                  03 · Our Advantage &amp; Values
                 </p>
                 <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#111E2E] leading-tight mb-5">
                   Preserving what works. Improving what matters.
@@ -817,13 +712,13 @@ export function CapitalOverview({
         </div>
       </section>
 
-      {/* Section 05: Leadership & Stewardship */}
+      {/* Section 04: Leadership & Stewardship */}
       <section id="leadership" className="border-b border-[#D8D1C5] bg-[#F4F1EA]">
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <SectionHeadingReveal className="max-w-2xl">
               <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#1B4D45] mb-3">
-                05 · Leadership &amp; Governance
+                04 · Leadership &amp; Governance
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#111E2E] leading-tight">
                 Operators and stewards committed for the long term.

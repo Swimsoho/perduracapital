@@ -127,7 +127,7 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
           <button
             type="button"
-            onClick={() => onNavigateView('capital')}
+            onClick={() => onNavigateView('home')}
             className="inline-flex items-center gap-2 text-xs font-medium text-[#C6DAF2] hover:text-white transition-colors mb-8 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
