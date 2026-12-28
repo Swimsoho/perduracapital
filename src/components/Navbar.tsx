@@ -71,7 +71,7 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
             onClick={() => handleLinkClick('projects')}
             className={`${navLinkClass(activeView === 'projects', 'bronze')} cursor-pointer`}
           >
-            Projects
+            Platforms
           </button>
           <button
             type="button"
@@ -151,7 +151,7 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
               onClick={() => handleLinkClick('projects')}
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#9E6330] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
-              Projects &amp; Platforms
+              Platforms
             </button>
             <button
               type="button"

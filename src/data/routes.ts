@@ -20,9 +20,9 @@ export const ROUTES: Record<ActiveView, { path: string; title: string; descripti
   },
   projects: {
     path: '/projects',
-    title: 'Projects & Platforms — Perdura Capital',
+    title: 'Platforms We Build, Run & License — Perdura Capital',
     description:
-      'Production portals, vertical ERPs, and AI systems engineered by Perdura across finance, private equity, real estate, logistics, and digital growth.',
+      'Platforms Perdura has built for its own companies and for clients across finance, private equity, real estate, logistics, and digital growth. Hire us to build one, or ask about access.',
   },
   ai: {
     path: '/ai-advisory',

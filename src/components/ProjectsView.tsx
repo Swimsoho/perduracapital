@@ -2,13 +2,13 @@ import { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from 'lucide-react';
 import {
-  AI_PORTFOLIO_BUILDS,
   AI_PORTFOLIO_CATEGORIES,
   AI_PRICING_MODELS,
   type ActiveView,
   type InquiryTrack,
   type PortfolioCategoryId,
 } from '../data/perduraData';
+import { PLATFORM_CATALOG } from '../data/platforms';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
 interface ProjectsViewProps {
@@ -68,7 +68,7 @@ const FLAGSHIP_DOMAINS = [
     examples: [
       'REIT, Sale-Leaseback & Distressed Property Scanners',
       'Multi-Property Management & Nursing Facility Analytics',
-      'Hotel Guest Enhancement & VIP Travel ERPs',
+      'Hotel-Based Integrations & VIP Travel ERPs',
       'Interactive Showroom Walkthroughs & Plan Renderers',
     ],
     targetView: undefined,
@@ -83,11 +83,11 @@ const FLAGSHIP_DOMAINS = [
     accentText: 'text-[#D6B084]',
     borderAccent: 'border-[#475C72]',
     summary:
-      'Custom-engineered vertical ERPs across printing, cold-room quoting, freight, fleet leasing, aircraft rentals, and direct-from-factory B2B trade—plus websites, technical SEO, and video systems built to win AI Answer Engines.',
+      'Custom-engineered vertical ERPs across printing, cold-room quoting, freight, fleet leasing, aircraft rentals, and consumer commerce—plus websites, technical SEO, and video systems built to win AI Answer Engines.',
     examples: [
       'Printing, Cold-Room Quoting & Aviation Rental ERPs',
       'Freight Dispatch & Vehicle Fleet Leasing Consoles',
-      'Direct-from-Factory B2B & Wholesale Price Engines',
+      'Consumer Commerce Platforms & Wholesale Price Engines',
       'Web Builds, Technical SEO & AEO Video Accelerators',
     ],
     targetView: undefined,
@@ -95,24 +95,26 @@ const FLAGSHIP_DOMAINS = [
   },
 ];
 
+const CATEGORY_ACCENT: Record<PortfolioCategoryId, string> = {
+  all: '',
+  'finance-cfo': 'border-[#1B4D45] text-[#1B4D45]',
+  'pe-underwriting': 'border-[#255387] text-[#255387]',
+  'real-estate': 'border-[#9E6330] text-[#9E6330]',
+  'operations-erp': 'border-[#2A3B4C] text-[#2A3B4C]',
+  'growth-seo': 'border-[#5B21B6] text-[#5B21B6]',
+};
+
 export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewProps) {
   const [activeCategory, setActiveCategory] = useState<PortfolioCategoryId>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredBuilds = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return AI_PORTFOLIO_BUILDS.filter((item) => {
-      const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
-      if (!matchesCategory) return false;
-      if (!query) return true;
-      return (
-        item.title.toLowerCase().includes(query) ||
-        item.systemType.toLowerCase().includes(query) ||
-        item.outcome.toLowerCase().includes(query) ||
-        item.replaces.toLowerCase().includes(query) ||
-        item.categoryLabel.toLowerCase().includes(query)
-      );
-    });
+    return PLATFORM_CATALOG.filter(
+      (item) =>
+        (activeCategory === 'all' || item.category === activeCategory) &&
+        (!query || `${item.title} ${item.type} ${item.summary}`.toLowerCase().includes(query))
+    );
   }, [activeCategory, searchQuery]);
 
   const jumpToCatalog = (category: PortfolioCategoryId) => {
@@ -142,16 +144,16 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
           >
             <div className="lg:col-span-8">
               <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#D6B084] mb-4">
-                Perdura Build Portfolio · Systems, Portals &amp; AI Platforms
+                Perdura Platforms · Built, Run &amp; Licensed
               </p>
               <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[58px] font-bold leading-[1.04] tracking-tight text-white mb-5">
-                75+ Production Portals, Vertical ERPs &amp; AI Systems Built.
+                75+ Platforms Built to Help Owners Run Their Businesses.
               </h1>
               <p className="text-base sm:text-lg leading-relaxed text-[#DCE8F7] max-w-2xl">
-                Every system showcased here represents real operational software engineered across
-                finance, private equity, real estate, logistics, and digital growth—streamlining
-                workflows and replacing expensive third-party tools while keeping client specifics
-                strictly confidential.
+                We build platforms for our own companies and for clients across finance, private
+                equity, real estate, logistics, and digital growth. Hire us to build one for your
+                business, or ask about access to one of ours. Client specifics stay strictly
+                confidential.
               </p>
             </div>
 
@@ -174,7 +176,7 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
                 onClick={() => jumpToCatalog('all')}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-[#111E2E] bg-white border-2 border-[#D6B084] hover:bg-[#F4F1EA] transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>Browse All Platform Types</span>
+                <span>Browse Platforms by Category</span>
                 <ArrowRight className="w-4 h-4 text-[#255387]" />
               </button>
             </div>
@@ -321,10 +323,10 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
             <SectionHeadingReveal className="max-w-2xl">
               <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#255387] mb-3">
-                02 · Complete Platform &amp; AI Archetypes
+                02 · Platforms by Category
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E] leading-tight">
-                Explore what we build—and what it replaces.
+                What we have built, category by category.
               </h2>
             </SectionHeadingReveal>
 
@@ -334,8 +336,8 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search portals, CFO, ERP, SEO, lending..."
-                aria-label="Search platform archetypes"
+                placeholder="Search CFO, ERP, lending, real estate..."
+                aria-label="Search platforms"
                 className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#FAF8F4] border border-[#D8D1C5] focus:border-[#255387] focus:outline-none rounded-sm text-[#111E2E]"
               />
             </div>
@@ -370,7 +372,7 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
           {filteredBuilds.length === 0 ? (
             <div className="p-10 text-center bg-[#FAF8F4] border border-[#D8D1C5] rounded-sm">
               <p className="text-sm font-semibold text-[#111E2E] mb-2">
-                No matching platform archetypes for &ldquo;{searchQuery}&rdquo;.
+                No matching platforms for &ldquo;{searchQuery}&rdquo;.
               </p>
               <button
                 type="button"
@@ -384,64 +386,117 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredBuilds.map((build) => {
-                const topAccent =
-                  build.category === 'finance-cfo'
-                    ? 'border-t-[#1B4D45] text-[#1B4D45]'
-                    : build.category === 'pe-underwriting'
-                    ? 'border-t-[#255387] text-[#255387]'
-                    : build.category === 'real-estate'
-                    ? 'border-t-[#9E6330] text-[#9E6330]'
-                    : build.category === 'operations-erp'
-                    ? 'border-t-[#2A3B4C] text-[#2A3B4C]'
-                    : 'border-t-[#7C3AED] text-[#5B21B6]';
-
-                return (
-                  <article
-                    key={build.id}
-                    className={`p-6 bg-[#FAF8F4] border border-[#D8D1C5] border-t-4 ${topAccent.split(' ')[0]} rounded-sm flex flex-col justify-between`}
+            <div className="space-y-12">
+              {AI_PORTFOLIO_CATEGORIES.filter((cat) =>
+                filteredBuilds.some((p) => p.category === cat.id)
+              ).map((cat) => (
+                <div key={cat.id}>
+                  <h3
+                    className={`font-editorial text-2xl font-bold pb-3 mb-6 border-b-2 ${CATEGORY_ACCENT[cat.id]}`}
                   >
-                    <div>
-                      <div className="flex items-center gap-2 text-xs text-[#526071] mb-2">
-                        <span className={`font-bold ${topAccent.split(' ')[1]}`}>
-                          {build.categoryLabel}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono text-[11px]">{build.systemType}</span>
-                      </div>
-                      <h3 className="font-editorial text-2xl font-bold text-[#111E2E] leading-snug mb-2.5">
-                        {build.title}
-                      </h3>
-                      <p className="text-sm text-[#4A5568] leading-relaxed mb-5">
-                        {build.outcome}
-                      </p>
-                    </div>
-
-                    <div className="space-y-3 pt-3.5 border-t border-[#E5DFD2]">
-                      <div className="text-xs text-[#3D4858]">
-                        <span className="font-bold text-[#1B4D45]">Replaces: </span>
-                        <span>{build.replaces}</span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onStartInquiry(
-                            build.category === 'finance-cfo' ? 'cfo-services' : 'ai-advisory',
-                            `Interested in building a similar platform: ${build.title} (${build.systemType}).`
-                          )
-                        }
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#192736] hover:text-[#9E6330] transition-colors cursor-pointer"
-                      >
-                        <span>Discuss Similar Build</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
+                    {cat.label}
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {filteredBuilds
+                      .filter((p) => p.category === cat.id)
+                      .map((p) => (
+                        <article
+                          key={p.title}
+                          className={`p-6 border rounded-sm flex flex-col justify-between ${
+                            p.perdura
+                              ? 'bg-[#192736] border-[#192736] text-[#FAF8F4]'
+                              : 'bg-[#FAF8F4] border-[#D8D1C5]'
+                          }`}
+                        >
+                          <div>
+                            <div
+                              className={`flex items-center justify-between gap-2 text-[11px] font-mono mb-3 ${
+                                p.perdura ? 'text-[#D6B084]' : 'text-[#526071]'
+                              }`}
+                            >
+                              <span>{p.type}</span>
+                              {p.perdura && (
+                                <span className="font-sans font-bold uppercase tracking-widest">
+                                  Perdura Platform
+                                </span>
+                              )}
+                            </div>
+                            <h4
+                              className={`font-editorial text-xl font-bold leading-snug mb-2 ${
+                                p.perdura ? 'text-white' : 'text-[#111E2E]'
+                              }`}
+                            >
+                              {p.title}
+                            </h4>
+                            <p
+                              className={`text-sm leading-relaxed mb-5 ${
+                                p.perdura ? 'text-[#DCE8F7]' : 'text-[#4A5568]'
+                              }`}
+                            >
+                              {p.summary}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onStartInquiry(
+                                p.category === 'finance-cfo' ? 'cfo-services' : 'ai-advisory',
+                                p.perdura
+                                  ? `Interested in access to ${p.title}.`
+                                  : `Interested in a platform like: ${p.title} (${p.type}).`
+                              )
+                            }
+                            className={`inline-flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer self-start ${
+                              p.perdura
+                                ? 'text-[#D6B084] hover:text-white'
+                                : 'text-[#192736] hover:text-[#9E6330]'
+                            }`}
+                          >
+                            <span>{p.perdura ? 'Request Access' : 'Build One Like This'}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        </article>
+                      ))}
+                  </div>
+                </div>
+              ))}
             </div>
           )}
+
+          <div className="mt-12 p-7 bg-[#F4F1EA] border border-[#D8D1C5] border-l-4 border-l-[#9E6330] rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="max-w-2xl">
+              <h3 className="font-editorial text-2xl font-bold text-[#111E2E] mb-1.5">
+                Two ways to work with us.
+              </h3>
+              <p className="text-sm text-[#4A5568] leading-relaxed">
+                We can build a platform around the way your business runs, or you can ask about
+                access to one we already operate. Client builds are shown without names, and we
+                never share a client&rsquo;s system or data.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  onStartInquiry('ai-advisory', 'Interested in having a platform built for my business.')
+                }
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#255387] hover:bg-[#192736] transition-colors rounded-sm whitespace-nowrap cursor-pointer"
+              >
+                <span>Build One for My Business</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onStartInquiry('ai-advisory', 'Interested in access to an existing Perdura platform.')
+                }
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-[#111E2E] bg-white border border-[#9E6330] hover:bg-[#FAF8F4] transition-colors rounded-sm whitespace-nowrap cursor-pointer"
+              >
+                <span>Request Platform Access</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
