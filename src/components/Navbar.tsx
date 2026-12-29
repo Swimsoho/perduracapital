@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import type { ActiveView } from '../data/perduraData';
+import { linkProps } from '../data/routes';
 
 interface NavbarProps {
   activeView: ActiveView;
@@ -40,9 +41,8 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
     <header className="sticky top-0 z-40 bg-[#F4F1EA]/95 backdrop-blur-sm border-b border-[#D8D1C5]">
       <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Brand Lockup using official transparent two-tone Perdura Capital mark + wordmark */}
-        <button
-          type="button"
-          onClick={() => handleLinkClick('home')}
+        <a
+ {...linkProps(handleLinkClick, 'home')}
           className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2A3B4C]"
           aria-label="Perdura Capital Home"
         >
@@ -55,52 +55,46 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
           <span className="font-editorial text-2xl font-semibold tracking-tight text-[#2A3B4C] whitespace-nowrap shrink-0">
             Perdura Capital
           </span>
-        </button>
+        </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
-          <button
-            type="button"
-            onClick={() => handleLinkClick('capital')}
+          <a
+ {...linkProps(handleLinkClick, 'capital')}
             className={`${navLinkClass(activeView === 'capital', 'slate')} cursor-pointer`}
           >
             Capital
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('projects')}
+          </a>
+          <a
+ {...linkProps(handleLinkClick, 'projects')}
             className={`${navLinkClass(activeView === 'projects', 'bronze')} cursor-pointer`}
           >
             Platforms
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('ai')}
+          </a>
+          <a
+ {...linkProps(handleLinkClick, 'ai')}
             className={`${navLinkClass(activeView === 'ai', 'cobalt')} cursor-pointer`}
           >
             AI Advisory
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('cfo')}
+          </a>
+          <a
+ {...linkProps(handleLinkClick, 'cfo')}
             className={`${navLinkClass(activeView === 'cfo', 'emerald')} cursor-pointer`}
           >
             CFO Services
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('home', 'leadership')}
+          </a>
+          <a
+ {...linkProps(handleLinkClick, 'home', 'leadership')}
             className={`${navLinkClass(false, 'slate')} cursor-pointer`}
           >
             Leadership
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('resources')}
+          </a>
+          <a
+ {...linkProps(handleLinkClick, 'resources')}
             className={`${navLinkClass(activeView === 'resources', 'bronze')} cursor-pointer`}
           >
             Resources
-          </button>
+          </a>
         </nav>
 
         {/* Zone 3: 1 Primary Action + Mobile Menu Trigger */}
@@ -132,55 +126,48 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
       {mobileOpen && (
         <div className="lg:hidden border-t border-[#D8D1C5] bg-[#F4F1EA] px-6 py-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            <button
-              type="button"
-              onClick={() => handleLinkClick('capital')}
+            <a
+ {...linkProps(handleLinkClick, 'capital')}
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#192736] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
               Capital
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLinkClick('home', 'portfolio')}
+            </a>
+            <a
+ {...linkProps(handleLinkClick, 'home', 'portfolio')}
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#192736] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
               Portfolio &amp; Ecosystem
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLinkClick('projects')}
+            </a>
+            <a
+ {...linkProps(handleLinkClick, 'projects')}
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#9E6330] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
               Platforms
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLinkClick('ai')}
+            </a>
+            <a
+ {...linkProps(handleLinkClick, 'ai')}
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#255387] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
               AI Advisory
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLinkClick('cfo')}
+            </a>
+            <a
+ {...linkProps(handleLinkClick, 'cfo')}
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#1B4D45] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
               CFO Services
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLinkClick('home', 'leadership')}
+            </a>
+            <a
+ {...linkProps(handleLinkClick, 'home', 'leadership')}
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#192736] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
               Leadership
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLinkClick('resources')}
+            </a>
+            <a
+ {...linkProps(handleLinkClick, 'resources')}
               className="text-left min-h-[44px] px-2 text-base font-medium text-[#192736] hover:bg-[#EAE5DA] rounded-sm transition-colors cursor-pointer"
             >
               Resources
-            </button>
+            </a>
             <div className="pt-3 mt-2 border-t border-[#D8D1C5]">
               <button
                 type="button"

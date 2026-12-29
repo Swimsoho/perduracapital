@@ -1,5 +1,6 @@
-import {createRoot} from 'react-dom/client';
+import {hydrateRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<App />);
+// The build renders every page to HTML (see vite.config), so the browser picks that markup up.
+hydrateRoot(document.getElementById('root')!, <App />);

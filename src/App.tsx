@@ -32,8 +32,9 @@ export default function App() {
   const [article, setArticle] = useState(() => articleFromPath(location.pathname));
   const [inquiryTrack, setInquiryTrack] = useState<InquiryTrack>('founder-succession');
   const [prefilledNote, setPrefilledNote] = useState('');
-  const [briefOpen, setBriefOpen] = useState(() => location.hash.slice(1) === BRIEF_HASH);
-  const [platformSlug, setPlatformSlug] = useState(platformFromHash);
+  // Closed on first render to match the prerendered HTML; the effect below opens them from the hash.
+  const [briefOpen, setBriefOpen] = useState(false);
+  const [platformSlug, setPlatformSlug] = useState<string | null>(null);
 
   // The address bar is the source of truth: page from the path, section/modal from the hash.
   const syncFromLocation = () => {

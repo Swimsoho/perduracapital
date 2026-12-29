@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { ActiveView } from '../data/perduraData';
+import { linkProps } from '../data/routes';
 
 interface FooterProps {
   onNavigateView: (view: ActiveView, sectionId?: string) => void;
@@ -34,67 +35,60 @@ export function Footer({ onNavigateView }: FooterProps) {
             </div>
             <ul className="space-y-2 text-sm text-[#CBD5E1]">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateView('capital')}
+                <a
+ {...linkProps(onNavigateView, 'capital')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Capital: Equity, Real Estate &amp; Lending
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateView('home', 'portfolio')}
+                <a
+ {...linkProps(onNavigateView, 'home', 'portfolio')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Portfolio &amp; Architecture
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateView('projects')}
+                <a
+ {...linkProps(onNavigateView, 'projects')}
                   className="hover:text-[#D6B084] transition-colors cursor-pointer"
                 >
                   Projects &amp; Platforms
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateView('ai')}
+                <a
+ {...linkProps(onNavigateView, 'ai')}
                   className="hover:text-[#93C5FD] transition-colors cursor-pointer"
                 >
                   AI Advisory
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateView('cfo')}
+                <a
+ {...linkProps(onNavigateView, 'cfo')}
                   className="hover:text-[#6EE7B7] transition-colors cursor-pointer"
                 >
                   Perdura CFO Services
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateView('home', 'leadership')}
+                <a
+ {...linkProps(onNavigateView, 'home', 'leadership')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Leadership
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateView('resources')}
+                <a
+ {...linkProps(onNavigateView, 'resources')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Resources
-                </button>
+                </a>
               </li>
             </ul>
           </div>
