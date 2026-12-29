@@ -8,7 +8,7 @@ import {
   type InquiryTrack,
   type PortfolioCategoryId,
 } from '../data/perduraData';
-import { PLATFORM_CATALOG } from '../data/platforms';
+import { PLATFORM_CATALOG, PLATFORM_FAQ } from '../data/platforms';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
 interface ProjectsViewProps {
@@ -495,6 +495,20 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
                 <span>Request Platform Access</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
+            </div>
+          </div>
+
+          <div className="mt-14">
+            <h2 className="font-editorial text-3xl font-bold text-[#111E2E] mb-6">
+              Common questions about our platforms
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7">
+              {PLATFORM_FAQ.map((f) => (
+                <div key={f.q}>
+                  <h3 className="text-base font-bold text-[#111E2E] mb-1.5">{f.q}</h3>
+                  <p className="text-sm text-[#4A5568] leading-relaxed">{f.a}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

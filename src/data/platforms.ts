@@ -252,3 +252,27 @@ export const PLATFORM_CATALOG: PlatformEntry[] = [
     summary: 'A portfolio site for an independent designer.',
   },
 ];
+
+// Shown on the Platforms page and written into its static HTML at build time.
+export const PLATFORM_FAQ: { q: string; a: string }[] = [
+  {
+    q: 'What kinds of platforms does Perdura Capital build?',
+    a: 'Perdura Capital builds custom business platforms: CFO and executive dashboards, lending and underwriting systems, real estate and hospitality platforms, vertical ERPs for operating companies, and growth and SEO tools. More than 75 have been built for Perdura\u2019s own companies and for clients.',
+  },
+  {
+    q: 'Can Perdura build a custom platform for my business?',
+    a: 'Yes. Perdura builds platforms around the way a specific business runs, from a single dashboard to a full ERP. Start an inquiry from this page, describe the workflow you want fixed, and we will scope it with you.',
+  },
+  {
+    q: 'Can I get access to a platform Perdura already runs?',
+    a: 'Yes, for Perdura\u2019s own products. PerduraCFO, PerduraCEO, Perdura Intelligence, and Distress Radar are available by request. Choose Request Access on any of them to ask about terms.',
+  },
+  {
+    q: 'Which industries has Perdura built platforms for?',
+    a: 'Finance and accounting, private equity and lending, family offices, real estate and hospitality, travel and aviation, printing, freight, insurance, car leasing, and retail and consumer commerce.',
+  },
+  {
+    q: 'Why are most platforms listed without a client name?',
+    a: 'Client work is confidential. Platforms built for clients are described by what they do, never by who they were built for, and Perdura does not share a client\u2019s system or data.',
+  },
+];
