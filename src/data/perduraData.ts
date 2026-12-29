@@ -821,18 +821,20 @@ export const CAPITAL_FOCUS_AREAS: CapitalFocusArea[] = [
     image: '/src/assets/images/hero_architecture_monolith_1796239487732.jpg',
     imageAlt: 'Institutional stone and bronze headquarters architecture',
     summary:
-      'Tailored private credit, senior/subordinated debt participation, bridge facilities, and commercial banking alignment for enduring operators and sponsors.',
-    highlights: ['Flexible debt structuring', 'Institutional banking network'],
+      'Business financing for owners and operators: SBA loans, lines of credit, term and bridge loans, private credit, and help when a loan is in default.',
+    highlights: ['SBA loans & lines of credit', 'Help with loan defaults'],
     accentColor: '#9E6330',
     inquiryTrack: 'institutional-investor',
     slug: 'lending',
     detail:
-      'We provide tailored private credit to enduring operators and sponsors: senior and subordinated debt participation, bridge facilities, and structured capital solutions, supported by an institutional banking network. Each structure is fitted to the business rather than forced from a template.',
+      'We help business owners get the financing that fits the business: SBA loans, lines of credit, term loans, and general business financing, arranged through an institutional banking network. For larger or more complex needs we provide tailored private credit, including senior and subordinated debt and bridge facilities. When a loan is already in default, we help owners work it out with the lender through restructuring, refinancing, or a negotiated resolution.',
     focus: [
-      'Senior and subordinated debt participation',
+      'SBA loans, including 7(a) and 504',
+      'Business lines of credit',
+      'Term loans, equipment, and working capital financing',
+      'Help with loan defaults, workouts, and refinancing',
       'Bridge facilities',
-      'Flexible, business-specific structuring',
-      'Commercial banking alignment',
+      'Senior and subordinated private credit',
     ],
   },
   {
