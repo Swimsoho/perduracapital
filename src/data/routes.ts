@@ -18,6 +18,18 @@ export const ROUTES: Record<ActiveView, { path: string; title: string; descripti
     description:
       'Perdura Capital deploys permanent, owner-aligned capital through equity in mid-market businesses, income-producing real estate, and structured lending.',
   },
+  equity: {
+    path: '/capital/equity',
+    title: 'Long-Term Equity Partner for Business Owners | Perdura',
+    description:
+      'Perdura Capital invests like a partner, not a private equity fund: no fund start or end date, long-term sustainable businesses, and owners who keep building wealth.',
+  },
+  realEstate: {
+    path: '/capital/real-estate',
+    title: 'Real Estate: Off-Market Deals, Lending & Co-GP | Perdura',
+    description:
+      'Perdura Capital invests across all areas of real estate: off-market deals, lending, co-GP partnerships, development, and deal analysis. 80 years of combined experience.',
+  },
   projects: {
     path: '/projects',
     title: 'Custom Business Platforms & ERPs We Build — Perdura Capital',
