@@ -74,11 +74,6 @@
 .perdura-visuals .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font:500 14px var(--sans);padding:9px 18px;border-radius:999px;cursor:pointer}
 .perdura-visuals .btn.primary{background:var(--gold);border-color:var(--gold);color:var(--navy-8)}.perdura-visuals .btn.primary:hover{background:var(--gold-s)}
 
-.perdura-visuals .rail{display:flex;gap:2px;padding:5px 24px;overflow-x:auto}
-.perdura-visuals .rail a{flex:1 0 auto;display:flex;gap:6px;align-items:center;justify-content:center;padding:7px 10px;border-radius:8px;color:var(--body);font-size:13px;font-weight:500;white-space:nowrap}
-.perdura-visuals .rail a:hover{background:var(--surface)}
-.perdura-visuals .rail a b{font:500 11px var(--mono);color:var(--teal-s)}
-.perdura-visuals .rail a.on{background:var(--navy);color:#fff}.perdura-visuals .rail a.on b{color:#fff}
 
 .perdura-visuals .eco-bar{display:flex;gap:2px;border-radius:8px;overflow:hidden;margin-bottom:14px}
 .perdura-visuals .eco-bar span{min-width:30px;background:var(--c);color:#fff;padding:8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.perdura-visuals .eco-bar span b{font:600 11px var(--mono);margin-right:6px}
