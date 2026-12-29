@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
+import { AboutView } from './components/AboutView';
 import { AiAdvisoryView } from './components/AiAdvisoryView';
 import { CapitalView } from './components/CapitalView';
 import { CfoServicesView } from './components/CfoServicesView';
@@ -147,6 +148,8 @@ export default function App() {
               onStartInquiry={handleStartInquiry}
             />
           )}
+
+          {activeView === 'about' && <AboutView onNavigateView={handleNavigateView} />}
 
           {activeView === 'resources' && (
             <ResourcesView

@@ -84,6 +84,14 @@ export function Footer({ onNavigateView }: FooterProps) {
               </li>
               <li>
                 <a
+ {...linkProps(onNavigateView, 'about')}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  About
+                </a>
+              </li>
+              <li>
+                <a
  {...linkProps(onNavigateView, 'resources')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
