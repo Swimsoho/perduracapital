@@ -536,10 +536,10 @@ export const AI_PORTFOLIO_BUILDS: PortfolioBuildArchetype[] = [
     id: 'freight-supply-b2b',
     category: 'operations-erp',
     categoryLabel: 'Vertical ERPs & Logistics',
-    title: 'Freight Dispatch & Factory-Direct B2B Marketplaces',
+    title: 'Freight Dispatch & Commerce Platforms',
     systemType: 'Logistics · Building Supply Direct',
     outcome:
-      'Live freight routing, wholesale high-intent product sourcing, and direct-from-factory B2B ordering workflows.',
+      'Live freight routing, wholesale high-intent product sourcing, and consumer commerce ordering workflows.',
     replaces: 'Brokerage dispatch software and fragmented vendor ordering portals',
   },
   {

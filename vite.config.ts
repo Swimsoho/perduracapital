@@ -5,6 +5,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {defineConfig} from 'vite';
 import {ARTICLES, ARTICLES_PUBLISHED, articleHtml} from './src/data/articles';
+import {AI_PORTFOLIO_CATEGORIES} from './src/data/perduraData';
+import {PLATFORM_CATALOG, PLATFORM_FAQ} from './src/data/platforms';
 import {ROUTES, SITE_URL, articlePath, articleTitle} from './src/data/routes';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
@@ -56,7 +58,45 @@ export default defineConfig(() => {
                       ARTICLES.map((a) => `<li><a href="${articlePath(a)}">${esc(a.title)}</a></li>`).join('') +
                       `</ul>`,
                   }
-                : r,
+                : r === ROUTES.projects
+                  ? {
+                      ...r,
+                      // Same catalog and FAQ the page renders, readable without JavaScript.
+                      body:
+                        `<h1>75+ Platforms Built to Help Owners Run Their Businesses</h1>` +
+                        `<p>${esc(r.description)}</p>` +
+                        AI_PORTFOLIO_CATEGORIES.filter((c) => c.id !== 'all')
+                          .map(
+                            (c) =>
+                              `<h2>${esc(c.label)}</h2><ul>` +
+                              PLATFORM_CATALOG.filter((p) => p.category === c.id)
+                                .map((p) => `<li><strong>${esc(p.title)}</strong> (${esc(p.type)}): ${esc(p.summary)}</li>`)
+                                .join('') +
+                              `</ul>`,
+                          )
+                          .join('') +
+                        `<h2>Common questions about our platforms</h2>` +
+                        PLATFORM_FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join(''),
+                      head: `<script type="application/ld+json">${JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'CollectionPage',
+                        name: r.title,
+                        description: r.description,
+                        url: SITE_URL + r.path,
+                        publisher: {'@type': 'Organization', name: 'Perdura Capital', url: SITE_URL},
+                        mainEntity: {
+                          '@type': 'ItemList',
+                          numberOfItems: PLATFORM_CATALOG.length,
+                          itemListElement: PLATFORM_CATALOG.map((p, i) => ({
+                            '@type': 'ListItem',
+                            position: i + 1,
+                            name: p.title,
+                            description: p.summary,
+                          })),
+                        },
+                      }).replace(/</g, '\\u003c')}</script>`,
+                    }
+                  : r,
             ),
             ...ARTICLES.map((a) => ({
               path: articlePath(a),
