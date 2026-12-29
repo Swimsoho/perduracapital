@@ -19,6 +19,7 @@ const VALID_TRACKS: Record<string, string> = {
   'institutional-investor': 'Institutional Investor / LP',
   'ai-advisory': 'AI Advisory Intake',
   'cfo-services': 'Perdura CFO Services',
+  'business-financing': 'Business Financing / Lending',
 };
 
 function cleanEnv(value: string | undefined): string {

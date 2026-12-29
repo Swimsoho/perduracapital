@@ -45,6 +45,13 @@ const TRACK_LABELS: {
     activeColor: 'bg-[#1B4D45] text-[#FAF8F4] border-[#1B4D45]',
     topAccent: 'border-t-[#1B4D45]',
   },
+  {
+    id: 'business-financing',
+    label: 'Business Financing / Lending',
+    description: 'SBA loans, lines of credit, business loans, or help with a loan in default.',
+    activeColor: 'bg-[#9E6330] text-[#FAF8F4] border-[#9E6330]',
+    topAccent: 'border-t-[#9E6330]',
+  },
 ];
 
 export function PartnerInquirySection({

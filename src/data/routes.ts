@@ -30,6 +30,12 @@ export const ROUTES: Record<ActiveView, { path: string; title: string; descripti
     description:
       'Perdura Capital invests across all areas of real estate: off-market deals, lending, co-GP partnerships, development, and deal analysis. 80 years of combined experience.',
   },
+  lending: {
+    path: '/capital/lending',
+    title: 'SBA Loans, Lines of Credit & Business Financing | Perdura',
+    description:
+      'Perdura Capital negotiates with banks for business owners: SBA 7(a) and 504 loans, lines of credit, business financing, and help resolving loan defaults.',
+  },
   projects: {
     path: '/projects',
     title: 'Custom Business Platforms & ERPs We Build — Perdura Capital',

@@ -133,7 +133,7 @@ export function CapitalView({ onNavigateView, onStartInquiry }: CapitalViewProps
                   className="inline-flex items-center gap-1.5 ml-5 text-sm font-semibold underline underline-offset-4 hover:text-[#9E6330]"
                   style={{ color: area.accentColor }}
                 >
-                  Read the full {area.title.toLowerCase().replace(' investments', '')} story
+                  Read the full {area.title.toLowerCase().replace(/ investments| & banking/, '')} story
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               )}
