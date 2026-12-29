@@ -8,7 +8,7 @@ import {renderToString} from 'react-dom/server';
 import {createServer, defineConfig} from 'vite';
 import {ARTICLES, ARTICLES_PUBLISHED, AUTHOR} from './src/data/articles';
 import {COMPANY} from './src/components/AboutView';
-import {EQUITY, REAL_ESTATE} from './src/data/disciplines';
+import {DISCIPLINES_UPDATED, EQUITY, REAL_ESTATE} from './src/data/disciplines';
 import {PLATFORM_CATALOG, PLATFORM_FAQ} from './src/data/platforms';
 import {ROUTES, SITE_URL, articlePath, articleTitle} from './src/data/routes';
 
@@ -90,15 +90,17 @@ export default defineConfig(() => {
             });
           const service = (r: {path: string; description: string}, name: string) =>
             ld({'@type': 'Service', name, description: r.description, url: SITE_URL + r.path, provider: org, areaServed: 'US'});
+          const page = (r: {path: string; title: string; description: string}) =>
+            ld({'@type': 'WebPage', name: r.title, description: r.description, url: SITE_URL + r.path, dateModified: DISCIPLINES_UPDATED, author: person, publisher: org});
           const heads: Record<string, string> = {
             [ROUTES.home.path]:
               ld(fullOrg) +
               ld({'@type': 'WebSite', name: 'Perdura Capital', url: SITE_URL}),
             [ROUTES.about.path]: ld({'@type': 'AboutPage', name: ROUTES.about.title, url: SITE_URL + ROUTES.about.path, mainEntity: fullOrg}),
             [ROUTES.capital.path]: service(ROUTES.capital, 'Permanent capital: equity, real estate and lending'),
-            [ROUTES.equity.path]: service(ROUTES.equity, 'Long-term equity partnerships for business owners') + faq(EQUITY.faq),
+            [ROUTES.equity.path]: service(ROUTES.equity, 'Long-term equity partnerships for business owners') + page(ROUTES.equity) + faq(EQUITY.faq),
             [ROUTES.realEstate.path]:
-              service(ROUTES.realEstate, 'Real estate: off-market deals, lending, co-GP partnerships and development') + faq(REAL_ESTATE.faq),
+              service(ROUTES.realEstate, 'Real estate: off-market deals, lending, co-GP partnerships and development') + page(ROUTES.realEstate) + faq(REAL_ESTATE.faq),
             [ROUTES.ai.path]: service(ROUTES.ai, 'AI Advisory'),
             [ROUTES.cfo.path]: service(ROUTES.cfo, 'Fractional CFO Services'),
             [ROUTES.projects.path]:
@@ -124,7 +126,11 @@ export default defineConfig(() => {
           const routes: {path: string; title: string; description: string; head?: string; type?: string}[] = [
             ...Object.values(ROUTES).map((r) => ({
               ...r,
-              head: (heads[r.path] ?? '') + (r.path === '/' ? '' : crumbs([['Home', '/'], [r.title.split(/ — |: | \| /)[0], r.path]])),
+              head: (heads[r.path] ?? '') + (r.path === '/' ? '' : crumbs([
+                ['Home', '/'],
+                ...(r.path.startsWith(ROUTES.capital.path + '/') ? [['Capital', ROUTES.capital.path] as [string, string]] : []),
+                [r.title.split(/ — |: | \| /)[0], r.path],
+              ])),
             })),
             ...ARTICLES.map((a) => ({
               path: articlePath(a),

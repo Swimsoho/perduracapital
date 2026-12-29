@@ -1,6 +1,6 @@
 import { ArrowRight, Landmark } from 'lucide-react';
-import { ARTICLES } from '../data/articles';
-import type { Discipline } from '../data/disciplines';
+import { ARTICLES, AUTHOR } from '../data/articles';
+import { DISCIPLINES_UPDATED, type Discipline } from '../data/disciplines';
 import type { ActiveView, InquiryTrack } from '../data/perduraData';
 import { articlePath, linkProps } from '../data/routes';
 import { EditorialImage } from './EditorialImage';
@@ -44,7 +44,17 @@ export function DisciplineView({ page, onNavigate, onNavigateView, onStartInquir
             <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.05] tracking-tight text-[#111E2E] mb-5">
               {page.h1}
             </h1>
-            <p className="text-base sm:text-lg leading-relaxed text-[#2D3B4E] mb-8">{page.lead}</p>
+            <p className="text-base sm:text-lg leading-relaxed text-[#2D3B4E] mb-4">{page.lead}</p>
+            <p className="text-sm text-[#526071] mb-8">
+              By{' '}
+              <a {...linkProps(onNavigateView, 'about', 'founder')} className="font-semibold text-[#111E2E] underline underline-offset-2 hover:text-[#9E6330]">
+                {AUTHOR.name}
+              </a>
+              , {AUTHOR.title} · Updated{' '}
+              <time dateTime={DISCIPLINES_UPDATED}>
+                {new Date(DISCIPLINES_UPDATED + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
+              </time>
+            </p>
             {cta}
           </div>
           <div className="lg:col-span-5">

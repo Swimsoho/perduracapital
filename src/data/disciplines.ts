@@ -2,6 +2,9 @@
 // vite.config can also write the questions into each page's structured data.
 import type { InquiryTrack } from './perduraData';
 
+// ISO date both pages were last reviewed: shown under the introduction and in structured data.
+export const DISCIPLINES_UPDATED = '2026-12-29';
+
 export interface Discipline {
   accent: string;
   eyebrow: string;
