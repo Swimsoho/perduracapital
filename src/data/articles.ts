@@ -9,7 +9,7 @@ export interface Article {
   description: string;
   minutes: number;
   // Internal page this article supports, and the label of the link to it.
-  related: 'capital' | 'ai' | 'cfo' | 'projects';
+  related: 'capital' | 'equity' | 'realEstate' | 'ai' | 'cfo' | 'projects';
   relatedLabel: string;
   takeaways: string[];
   // A section renders its paragraphs, then the table, then the numbered steps, then the note.
@@ -94,7 +94,7 @@ export const ARTICLES: Article[] = [
     description:
       'A practical guide for founders planning succession: majority and minority deals, what long-term buyers look for, how the process runs, and how to prepare.',
     minutes: 6,
-    related: 'capital',
+    related: 'equity',
     relatedLabel: 'Read about Perdura equity investments',
     takeaways: [
       'Succession is a multi-year project. Owners who start early have more choices and more leverage.',
@@ -149,7 +149,7 @@ export const ARTICLES: Article[] = [
     description:
       'How long-term investors find off-market commercial and industrial property, and the measures they use to underwrite it: NOI, cap rate, DSCR, and lease quality.',
     minutes: 6,
-    related: 'capital',
+    related: 'realEstate',
     relatedLabel: 'Read about Perdura real estate',
     takeaways: [
       'Off-market property changes hands through relationships instead of a public listing.',

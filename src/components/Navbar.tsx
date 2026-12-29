@@ -61,7 +61,7 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
           <a
  {...linkProps(handleLinkClick, 'capital')}
-            className={`${navLinkClass(activeView === 'capital', 'slate')} cursor-pointer`}
+            className={`${navLinkClass(['capital', 'equity', 'realEstate'].includes(activeView), 'slate')} cursor-pointer`}
           >
             Capital
           </a>

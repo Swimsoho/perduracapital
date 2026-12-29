@@ -4,20 +4,23 @@ import {
   ACQUISITION_CRITERIA,
   CAPITAL_FOCUS_AREAS,
   FOUNDER_ALIGNMENT_POINTS,
+  type ActiveView,
   type InquiryTrack,
 } from '../data/perduraData';
+import { linkProps } from '../data/routes';
 import { CompoundingHorizonChart } from './DataVisualizations';
 import { EditorialImage } from './EditorialImage';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
 interface CapitalViewProps {
+  onNavigateView: (view: ActiveView) => void;
   onStartInquiry: (track: InquiryTrack, note?: string) => void;
 }
 
 // The capital disciplines are the focus areas that carry long-form copy.
 const DISCIPLINES = CAPITAL_FOCUS_AREAS.filter((area) => area.slug);
 
-export function CapitalView({ onStartInquiry }: CapitalViewProps) {
+export function CapitalView({ onNavigateView, onStartInquiry }: CapitalViewProps) {
   const [mandateTab, setMandateTab] = useState<'criteria' | 'founders'>('criteria');
   const mandateItems =
     mandateTab === 'criteria' ? ACQUISITION_CRITERIA : FOUNDER_ALIGNMENT_POINTS;
@@ -26,7 +29,7 @@ export function CapitalView({ onStartInquiry }: CapitalViewProps) {
     <div>
       <section className="border-b border-[#D8D1C5] bg-gradient-to-b from-[#F4F1EA] via-[#F8F6F1] to-[#ECE7DC]">
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
-          <p className="section-eyebrow text-[#9E6330].5">
+          <p className="section-eyebrow text-[#9E6330]">
             Perdura Capital · Equity, Real Estate &amp; Lending
           </p>
           <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[60px] font-bold leading-[1.04] tracking-tight text-[#111E2E] mb-5 max-w-4xl">
@@ -124,6 +127,16 @@ export function CapitalView({ onStartInquiry }: CapitalViewProps) {
                 <span>Discuss {area.title}</span>
                 <ArrowRight className="w-4 h-4 text-[#E2BD82]" />
               </button>
+              {area.targetView && (
+                <a
+                  {...linkProps(onNavigateView, area.targetView)}
+                  className="inline-flex items-center gap-1.5 ml-5 text-sm font-semibold underline underline-offset-4 hover:text-[#9E6330]"
+                  style={{ color: area.accentColor }}
+                >
+                  Read the full {area.title.toLowerCase().replace(' investments', '')} story
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              )}
             </div>
           </div>
         </section>
