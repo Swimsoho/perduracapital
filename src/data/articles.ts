@@ -24,7 +24,7 @@ export const ARTICLES: Article[] = [
     accent: '#2A3B4C',
     title: 'What Is Permanent Capital? How It Differs From Traditional Private Equity',
     description:
-      'Permanent capital has no fund clock and no forced exit. Learn how it works, how it differs from a traditional private equity fund, and which businesses it suits.',
+      'Permanent capital has no fund clock and no forced exit. Learn how it works, how it differs from traditional private equity, and which businesses it suits.',
     minutes: 5,
     related: 'capital',
     relatedLabel: 'See how Perdura deploys permanent capital',

@@ -10,13 +10,13 @@ export const ROUTES: Record<ActiveView, { path: string; title: string; descripti
     path: '/',
     title: 'Perdura Capital — Permanent Capital & Disciplined Stewardship',
     description:
-      'Perdura Capital partners with exceptional owners to steward, strengthen, and compound enduring businesses alongside vendor-neutral AI Advisory and Perdura CFO financial intelligence.',
+      'Perdura Capital partners with owners to steward and compound enduring businesses, with vendor-neutral AI Advisory and fractional CFO services.',
   },
   capital: {
     path: '/capital',
     title: 'Capital: Equity, Real Estate & Lending — Perdura Capital',
     description:
-      'Perdura Capital deploys permanent, owner-aligned capital through equity investments in mid-market businesses, income-producing real estate, and structured lending.',
+      'Perdura Capital deploys permanent, owner-aligned capital through equity in mid-market businesses, income-producing real estate, and structured lending.',
   },
   projects: {
     path: '/projects',
@@ -34,13 +34,13 @@ export const ROUTES: Record<ActiveView, { path: string; title: string; descripti
     path: '/cfo-services',
     title: 'Fractional CFO Services — Perdura Capital',
     description:
-      'Perdura CFO delivers executive financial intelligence and fractional CFO stewardship: real-time P&L visibility, scenario forecasts, and an AI-ready data foundation.',
+      'Perdura CFO delivers fractional CFO stewardship: real-time P&L visibility, scenario forecasts, and an AI-ready data foundation.',
   },
   resources: {
     path: '/resources',
     title: 'Resources: Capital, Real Estate, Lending & AI Guides — Perdura Capital',
     description:
-      'Plain-English guides and short videos from Perdura Capital on permanent capital, founder succession, commercial real estate, private credit, valuation, AI, and CFO services.',
+      'Plain-English guides and short videos on permanent capital, founder succession, commercial real estate, private credit, valuation, AI, and CFO services.',
   },
 };
 
