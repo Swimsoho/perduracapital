@@ -8,6 +8,7 @@ import { MotionConfig } from 'motion/react';
 import { AboutView } from './components/AboutView';
 import { AiAdvisoryView } from './components/AiAdvisoryView';
 import { CapitalView } from './components/CapitalView';
+import { DisciplineView } from './components/DisciplineView';
 import { CfoServicesView } from './components/CfoServicesView';
 import { Footer } from './components/Footer';
 import { HomeView } from './components/HomeView';
@@ -18,6 +19,7 @@ import { PageIndex } from './components/PageIndex';
 import { PlatformShowcaseModal } from './components/PlatformVisuals';
 import { PartnerInquirySection } from './components/PartnerInquirySection';
 import { ProjectsView } from './components/ProjectsView';
+import { EQUITY, REAL_ESTATE } from './data/disciplines';
 import type { ActiveView, InquiryTrack } from './data/perduraData';
 import { ROUTES, SITE_URL, articleFromPath, articlePath, articleTitle, viewFromPath } from './data/routes';
 
@@ -110,6 +112,8 @@ export default function App() {
                 ? 'ai-advisory'
                 : activeView === 'cfo'
                 ? 'cfo-services'
+                : activeView === 'realEstate'
+                ? 'institutional-investor'
                 : 'founder-succession'
             )
           }
@@ -126,7 +130,19 @@ export default function App() {
             />
           )}
 
-          {activeView === 'capital' && <CapitalView onStartInquiry={handleStartInquiry} />}
+          {activeView === 'capital' && (
+            <CapitalView onNavigateView={handleNavigateView} onStartInquiry={handleStartInquiry} />
+          )}
+
+          {(activeView === 'equity' || activeView === 'realEstate') && (
+            <DisciplineView
+              key={activeView}
+              page={activeView === 'equity' ? EQUITY : REAL_ESTATE}
+              onNavigate={go}
+              onNavigateView={handleNavigateView}
+              onStartInquiry={handleStartInquiry}
+            />
+          )}
 
           {activeView === 'projects' && (
             <ProjectsView

@@ -1,4 +1,4 @@
-export type ActiveView = 'home' | 'capital' | 'ai' | 'cfo' | 'projects' | 'resources' | 'about';
+export type ActiveView = 'home' | 'capital' | 'ai' | 'cfo' | 'projects' | 'resources' | 'about' | 'equity' | 'realEstate';
 
 export type InquiryTrack =
   | 'founder-succession'
@@ -784,13 +784,14 @@ export const CAPITAL_FOCUS_AREAS: CapitalFocusArea[] = [
     accentColor: '#2A3B4C',
     inquiryTrack: 'founder-succession',
     slug: 'equity',
+    targetView: 'equity',
     detail:
-      'We take permanent majority and strategic minority positions in essential mid-market operating companies: businesses with durable cash flows, loyal customers, and defensible market positions. Free from fixed fund timelines, we hold for decades, keep management in place, and reinvest earnings into talent, systems, and competitive advantage.',
+      'We invest like a partner, not like a private equity fund. With no fund start or end date, nothing forces a sale, so we can back long-term sustainable businesses, grow them through economies of scale and complementary acquisitions, and help the owners who built them keep building wealth.',
     focus: [
-      'Founder succession and ownership transitions',
-      'Majority control or strategic minority stakes',
-      'Industrial, commercial, and professional-sector operators',
-      'No forced exit timeline',
+      'A partner to owners, not a fund with a clock',
+      'No fund start date, end date, or forced exit',
+      'Economies of scale and complementary acquisitions',
+      'Owners keep growing and building long-term wealth',
     ],
   },
   {
@@ -805,13 +806,14 @@ export const CAPITAL_FOCUS_AREAS: CapitalFocusArea[] = [
     accentColor: '#1B4D45',
     inquiryTrack: 'institutional-investor',
     slug: 'real-estate',
+    targetView: 'realEstate',
     detail:
-      'Through Perdura Real Estate we acquire income-producing commercial, industrial, and operating-partner properties, sourced selectively and largely off-market. Each asset is underwritten for steady yield, capital preservation, and long-term appreciation, and complements our operating company portfolio.',
+      'We look for opportunities in every area of real estate. We specialize in off-market deals, lending, and co-GP partnerships, and we take on development, deal consultation, and analysis. Our team brings a combined 80 years of real estate experience to each one.',
     focus: [
-      'Off-market, relationship-sourced acquisitions',
-      'Commercial, industrial, and operating-partner properties',
-      'Underwritten for yield and capital preservation',
-      'Long-term hold with inflation-resilient cash flow',
+      'Off-market, relationship-sourced deals',
+      'Real estate lending',
+      'Co-GP partnerships with other sponsors',
+      'Development, deal consultation, and analysis',
     ],
   },
   {
