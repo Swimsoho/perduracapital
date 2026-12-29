@@ -153,7 +153,7 @@ export function ResourcesView({ article, onNavigate, onNavigateView }: Resources
     <div>
       <section className="border-b border-[#D8D1C5] bg-gradient-to-b from-[#F4F1EA] via-[#F8F6F1] to-[#ECE7DC]">
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
-          <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3.5">
+          <p className="section-eyebrow text-[#9E6330].5">
             Perdura Capital · Resources
           </p>
           <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[60px] font-bold leading-[1.04] tracking-tight text-[#111E2E] mb-5 max-w-4xl">
@@ -169,7 +169,7 @@ export function ResourcesView({ article, onNavigate, onNavigateView }: Resources
       <section id="videos" className="scroll-mt-16 bg-[#111E2E] border-b border-[#D8D1C5]">
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
           <SectionHeadingReveal>
-            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#D6B084] mb-3">
+            <p className="section-eyebrow text-[#D6B084]">
               Watch
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#FAF8F4] mb-8">
@@ -202,7 +202,7 @@ export function ResourcesView({ article, onNavigate, onNavigateView }: Resources
       <section id="articles" className="scroll-mt-16 bg-[#F4F1EA] border-b border-[#D8D1C5]">
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
           <SectionHeadingReveal>
-            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3">Read</p>
+            <p className="section-eyebrow text-[#9E6330]">Read</p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E] mb-8">
               Guides &amp; Articles
             </h2>

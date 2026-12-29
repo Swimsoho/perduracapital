@@ -11,6 +11,7 @@ import {
 } from '../data/perduraData';
 import { EcosystemVisualArchitecture } from './EcosystemVisualArchitecture';
 import { EditorialImage } from './EditorialImage';
+import { PlatformsOverview } from './PlatformVisuals';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
 interface HomeViewProps {
@@ -118,7 +119,7 @@ export function HomeView({
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-7"
             >
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3.5">
+              <p className="section-eyebrow text-[#9E6330].5">
                 Perdura Group · Permanent Capital &amp; Advisory
               </p>
               <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[60px] font-bold leading-[1.04] tracking-tight text-[#111E2E] mb-5">
@@ -366,7 +367,7 @@ export function HomeView({
       <section className="border-b border-[#D8D1C5] bg-white">
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <SectionHeadingReveal className="max-w-2xl mb-12">
-            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3">
+            <p className="section-eyebrow text-[#9E6330]">
               01 · Core Capital Focus Areas
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#111E2E] leading-tight">
@@ -463,12 +464,38 @@ export function HomeView({
         </div>
       </section>
 
+      {/* Platforms we have built: whole portfolio at a glance, every row opens a platform */}
+      <section id="platforms" className="scroll-mt-28 border-b border-[#D8D1C5] bg-[#F7FAFA]">
+        <div className="max-w-[1200px] mx-auto px-6 py-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div className="max-w-2xl">
+              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#111E2E] leading-tight">
+                75+ platforms built. See how each one works.
+              </h2>
+              <p className="text-base text-[#4A5568] leading-relaxed mt-3">
+                We build and run the software our own companies depend on, then build it for
+                clients. Pick any platform below to see how it works.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigateView('projects')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#192736] hover:bg-[#9E6330] transition-colors rounded-sm whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer"
+            >
+              <span>Open All Platforms</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <PlatformsOverview onOpenAll={() => onNavigateView('projects', 'projects-catalog')} />
+        </div>
+      </section>
+
       {/* Section 02: Offerings Visual Architecture & Brand Entities */}
       <section id="portfolio" className="border-b border-[#D8D1C5] bg-[#ECE7DC]">
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <SectionHeadingReveal className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3">
+              <p className="section-eyebrow text-[#9E6330]">
                 02 · Offerings &amp; Brand Architecture
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#111E2E] leading-tight">
@@ -559,7 +586,7 @@ export function HomeView({
                   </div>
 
                   {entity.targetView && (
-                    <div className="pt-6 mt-6 border-t border-white/15 flex items-center justify-between gap-4">
+                    <div className="pt-6 mt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                       <span className="inline-flex items-center gap-2 text-xs font-bold tracking-wide text-[#F3DEC0] whitespace-nowrap shrink-0">
                         <span>{entity.actionLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -596,7 +623,7 @@ export function HomeView({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-6">
               <SectionHeadingReveal>
-                <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#255387] mb-3">
+                <p className="section-eyebrow text-[#255387]">
                   03 · Our Advantage &amp; Values
                 </p>
                 <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#111E2E] leading-tight mb-5">
@@ -717,7 +744,7 @@ export function HomeView({
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <SectionHeadingReveal className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#1B4D45] mb-3">
+              <p className="section-eyebrow text-[#1B4D45]">
                 04 · Leadership &amp; Governance
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#111E2E] leading-tight">

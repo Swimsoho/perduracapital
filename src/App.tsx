@@ -13,12 +13,19 @@ import { HomeView } from './components/HomeView';
 import { Navbar } from './components/Navbar';
 import { OverviewBriefModal } from './components/OverviewBriefModal';
 import { ResourcesView } from './components/ResourcesView';
+import { PageIndex } from './components/PageIndex';
+import { PlatformShowcaseModal } from './components/PlatformVisuals';
 import { PartnerInquirySection } from './components/PartnerInquirySection';
 import { ProjectsView } from './components/ProjectsView';
 import type { ActiveView, InquiryTrack } from './data/perduraData';
 import { ROUTES, SITE_URL, articleFromPath, articlePath, articleTitle, viewFromPath } from './data/routes';
 
 const BRIEF_HASH = 'overview-brief';
+const PLATFORM_HASH = 'platform-';
+const platformFromHash = () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  return id.startsWith(PLATFORM_HASH) ? id.slice(PLATFORM_HASH.length) : null;
+};
 
 export default function App() {
   const [activeView, setActiveView] = useState<ActiveView>(() => viewFromPath(location.pathname));
@@ -26,6 +33,7 @@ export default function App() {
   const [inquiryTrack, setInquiryTrack] = useState<InquiryTrack>('founder-succession');
   const [prefilledNote, setPrefilledNote] = useState('');
   const [briefOpen, setBriefOpen] = useState(() => location.hash.slice(1) === BRIEF_HASH);
+  const [platformSlug, setPlatformSlug] = useState(platformFromHash);
 
   // The address bar is the source of truth: page from the path, section/modal from the hash.
   const syncFromLocation = () => {
@@ -33,7 +41,8 @@ export default function App() {
     setArticle(articleFromPath(location.pathname));
     const id = decodeURIComponent(location.hash.slice(1));
     setBriefOpen(id === BRIEF_HASH);
-    if (id === BRIEF_HASH) return;
+    setPlatformSlug(platformFromHash());
+    if (id === BRIEF_HASH || id.startsWith(PLATFORM_HASH)) return;
     if (!id) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -51,8 +60,13 @@ export default function App() {
 
   useEffect(() => {
     if (location.hash) syncFromLocation(); // deep link to a section
+    // hashchange covers plain #links (section index, platform cards).
     window.addEventListener('popstate', syncFromLocation);
-    return () => window.removeEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
   }, []);
 
   useEffect(() => {
@@ -79,6 +93,7 @@ export default function App() {
   const closeBrief = () => {
     history.pushState(null, '', location.pathname);
     setBriefOpen(false);
+    setPlatformSlug(null);
   };
 
   return (
@@ -97,6 +112,8 @@ export default function App() {
             )
           }
         />
+
+        <PageIndex pageKey={activeView + (article?.slug ?? '')} />
 
         <main className="flex-1">
           {activeView === 'home' && (
@@ -149,6 +166,12 @@ export default function App() {
         <Footer onNavigateView={handleNavigateView} />
 
         <OverviewBriefModal open={briefOpen} onClose={closeBrief} />
+        <PlatformShowcaseModal
+          slug={platformSlug}
+          onClose={closeBrief}
+          onOpenAll={() => handleNavigateView('projects', 'projects-catalog')}
+          onStartInquiry={handleStartInquiry}
+        />
       </div>
     </MotionConfig>
   );

@@ -150,7 +150,7 @@ export function AiAdvisoryView({ onNavigateView, onStartInquiry }: AiAdvisoryVie
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5">
               <SectionHeadingReveal>
-                <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#255387] mb-3">
+                <p className="section-eyebrow text-[#255387]">
                   01 · The Problem &amp; Benchmark Impact
                 </p>
                 <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E] leading-tight mb-4">
@@ -218,7 +218,7 @@ export function AiAdvisoryView({ onNavigateView, onStartInquiry }: AiAdvisoryVie
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <SectionHeadingReveal>
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#1B4D45] mb-3">
+              <p className="section-eyebrow text-[#1B4D45]">
                 02 · Functional Focus Areas
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E]">
@@ -305,7 +305,7 @@ export function AiAdvisoryView({ onNavigateView, onStartInquiry }: AiAdvisoryVie
       <section className="border-b border-[#D8D1C5] bg-white">
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <SectionHeadingReveal className="max-w-2xl mb-12">
-            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3">
+            <p className="section-eyebrow text-[#9E6330]">
               03 · Engagement Architecture
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E]">
@@ -369,7 +369,7 @@ export function AiAdvisoryView({ onNavigateView, onStartInquiry }: AiAdvisoryVie
       <section className="border-b border-[#D8D1C5] bg-[#ECE7DC]">
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <SectionHeadingReveal className="max-w-2xl mb-10">
-            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#1B4D45] mb-3">
+            <p className="section-eyebrow text-[#1B4D45]">
               04 · Ideal Fit &amp; Financial Readiness
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E]">
@@ -465,7 +465,7 @@ export function AiAdvisoryView({ onNavigateView, onStartInquiry }: AiAdvisoryVie
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div>
             <SectionHeadingReveal>
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3">
+              <p className="section-eyebrow text-[#9E6330]">
                 07 · Ways to Start
               </p>
               <h3 className="font-editorial text-3xl font-bold text-[#111E2E] mb-8">

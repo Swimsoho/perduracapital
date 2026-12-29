@@ -9,6 +9,7 @@ import {
   type InquiryTrack,
   type PortfolioCategoryId,
 } from '../data/perduraData';
+import { platformHref } from '../data/platforms';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
 interface AiPortfolioAndRoiSectionProps {
@@ -68,7 +69,7 @@ export function AiPortfolioAndRoiSection({
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <SectionHeadingReveal className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#255387] mb-3">
+              <p className="section-eyebrow text-[#255387]">
                 05 · Proven Build Portfolio
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E] leading-tight">
@@ -87,7 +88,7 @@ export function AiPortfolioAndRoiSection({
                 onClick={() => onNavigateView('projects')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#255387] hover:bg-[#192736] transition-colors rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>Open Full Projects Showcase</span>
+                <span>Open All Platforms</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
               <span className="text-xs font-mono text-[#526071] tabular-nums">
@@ -134,7 +135,7 @@ export function AiPortfolioAndRoiSection({
               return (
                 <article
                   key={build.id}
-                  className={`p-6 bg-[#FAF8F4] border border-[#D8D1C5] border-t-4 ${topAccent} rounded-sm flex flex-col justify-between`}
+                  className={`p-6 bg-[#FAF8F4] border border-[#D8D1C5] border-t-4 ${topAccent} rounded-sm flex flex-col justify-between relative hover:border-[#255387] transition-colors`}
                 >
                   <div>
                     <div className="flex items-center gap-2 text-xs text-[#526071] mb-2">
@@ -151,6 +152,10 @@ export function AiPortfolioAndRoiSection({
                   <div className="pt-3.5 border-t border-[#E5DFD2] text-xs text-[#3D4858]">
                     <span className="font-bold text-[#1B4D45]">Replaces: </span>
                     <span>{build.replaces}</span>
+                    <a href={platformHref(build.id)} className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#192736] hover:text-[#1B4D45] transition-colors after:absolute after:inset-0">
+                      <span>See How It Works</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </article>
               );
@@ -163,7 +168,7 @@ export function AiPortfolioAndRoiSection({
       <section className="border-b border-[#D8D1C5] bg-[#F4F1EA]">
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <SectionHeadingReveal className="max-w-3xl mb-12">
-            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#1B4D45] mb-3">
+            <p className="section-eyebrow text-[#1B4D45]">
               06 · Pricing &amp; Self-Funding ROI
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E] leading-tight">

@@ -26,7 +26,7 @@ export function CapitalView({ onStartInquiry }: CapitalViewProps) {
     <div>
       <section className="border-b border-[#D8D1C5] bg-gradient-to-b from-[#F4F1EA] via-[#F8F6F1] to-[#ECE7DC]">
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
-          <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3.5">
+          <p className="section-eyebrow text-[#9E6330].5">
             Perdura Capital · Equity, Real Estate &amp; Lending
           </p>
           <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[60px] font-bold leading-[1.04] tracking-tight text-[#111E2E] mb-5 max-w-4xl">
@@ -134,7 +134,7 @@ export function CapitalView({ onStartInquiry }: CapitalViewProps) {
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#D8D1C5]">
             <SectionHeadingReveal className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3">
+              <p className="section-eyebrow text-[#9E6330]">
                 04 · Investment Mandate &amp; Compounding Thesis
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#111E2E] leading-tight">
