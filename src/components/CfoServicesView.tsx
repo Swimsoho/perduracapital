@@ -9,6 +9,7 @@ import {
   type InquiryTrack,
 } from '../data/perduraData';
 import { CfoTrendChart } from './DataVisualizations';
+import { platformHref } from '../data/platforms';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
 interface CfoServicesViewProps {
@@ -155,7 +156,7 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <SectionHeadingReveal className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#1B4D45] mb-3">
+              <p className="section-eyebrow text-[#1B4D45]">
                 01 · Interactive Scenario &amp; P&amp;L Model
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E]">
@@ -298,7 +299,7 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
       <section className="border-b border-[#D8D1C5] bg-[#ECE7DC]">
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <SectionHeadingReveal className="max-w-2xl mb-12">
-            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3">
+            <p className="section-eyebrow text-[#9E6330]">
               02 · Platform &amp; Advisory Capabilities
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E]">
@@ -402,7 +403,7 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
           <div id="cfo-platforms" className="pt-16 mt-16 border-t border-[#D8D1C5] scroll-mt-20">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <SectionHeadingReveal className="max-w-2xl">
-                <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#1B4D45] mb-3">
+                <p className="section-eyebrow text-[#1B4D45]">
                   03 · Proven CFO &amp; Financial Intelligence Platforms
                 </p>
                 <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E]">
@@ -421,7 +422,7 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
                 onClick={() => onNavigateView('projects')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#1B4D45] hover:bg-[#102E29] transition-colors rounded-sm whitespace-nowrap shrink-0 self-start lg:self-auto cursor-pointer"
               >
-                <span>Open Full Projects Showcase</span>
+                <span>Open All Platforms</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -434,7 +435,7 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
                   key={build.id}
                   className={`p-6 bg-white border border-[#D8D1C5] border-t-4 ${
                     idx < 3 ? 'border-t-[#1B4D45]' : 'border-t-[#255387]'
-                  } rounded-sm flex flex-col justify-between`}
+                  } rounded-sm flex flex-col justify-between relative hover:border-[#1B4D45] transition-colors`}
                 >
                   <div>
                     <div className="flex items-center gap-2 text-xs text-[#526071] mb-2">
@@ -453,19 +454,10 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
                       <span className="font-bold text-[#1B4D45]">Replaces: </span>
                       <span>{build.replaces}</span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onStartInquiry(
-                          'cfo-services',
-                          `Interested in CFO / Financial Platform: ${build.title} (Flat monthly fee or project-specific — contact to discuss).`
-                        )
-                      }
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#192736] hover:text-[#1B4D45] transition-colors cursor-pointer"
-                    >
-                      <span>Discuss This Platform</span>
+                    <a href={platformHref(build.id)} className="inline-flex items-center gap-1.5 text-xs font-bold text-[#192736] hover:text-[#1B4D45] transition-colors after:absolute after:inset-0">
+                      <span>See How It Works</span>
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                    </a>
                   </div>
                 </article>
               ))}

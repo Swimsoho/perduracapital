@@ -1,4 +1,4 @@
-import type { PortfolioCategoryId } from './perduraData';
+import { AI_PORTFOLIO_BUILDS, AI_PORTFOLIO_CATEGORIES, type PortfolioCategoryId } from './perduraData';
 
 // One card per platform on the Platforms page. Only Perdura's own products carry
 // a name; everything else is described by what it does, never by who it was built for.
@@ -276,3 +276,98 @@ export const PLATFORM_FAQ: { q: string; a: string }[] = [
     a: 'Client work is confidential. Platforms built for clients are described by what they do, never by who they were built for, and Perdura does not share a client\u2019s system or data.',
   },
 ];
+
+// ---- Visual showcase: every platform card opens one at #platform-<slug> ----
+
+export const slugify = (s: string) =>
+  s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export interface Showcase extends PlatformEntry {
+  slug: string;
+  replaces?: string;
+}
+
+// Catalog entries plus the portfolio archetypes shown on the AI and CFO pages.
+export const SHOWCASES: Showcase[] = [
+  ...PLATFORM_CATALOG.map((p) => ({ ...p, slug: slugify(p.title) })),
+  ...AI_PORTFOLIO_BUILDS.map((b) => ({
+    slug: b.id,
+    category: b.category,
+    title: b.title,
+    type: b.systemType,
+    summary: b.outcome,
+    replaces: b.replaces,
+  })),
+];
+
+export const platformHref = (slug: string) => `#platform-${slug}`;
+
+// Categories ranked by number of platforms built, largest first. The rank fixes
+// each category's number and colour everywhere it is drawn.
+export const CATEGORY_RANK = AI_PORTFOLIO_CATEGORIES.filter((c) => c.id !== 'all')
+  .map((c) => ({
+    id: c.id as PlatformEntry['category'],
+    label: c.label,
+    items: PLATFORM_CATALOG.filter((p) => p.category === c.id),
+  }))
+  .sort((a, b) => b.items.length - a.items.length);
+
+export const STAGES = [
+  ['Start', 'Automatic'],
+  ['Capture', 'Automatic'],
+  ['Match and check', 'AI'],
+  ['Prepare', 'AI'],
+  ['Approve', 'Person'],
+  ['Post', 'Automatic'],
+  ['Close and report', 'Automatic'],
+];
+
+// One sentence per stage, by category. Draft copy: describes the usual shape of
+// a build in the category, not one client's system.
+export const CATEGORY_FLOW: Record<PlatformEntry['category'], string[]> = {
+  'finance-cfo': [
+    'On a schedule, or whenever you open it.',
+    'Pulls the ledger, bank and card activity.',
+    'Reconciles the numbers and flags what looks off.',
+    'Builds the P&L, cash and forecast views.',
+    'Your CFO or controller reviews and signs off.',
+    'Publishes the dashboard and reports.',
+    'Keeps the period on file with a record of changes.',
+  ],
+  'pe-underwriting': [
+    'When a new deal or application arrives.',
+    'Takes in the financials, statements and documents.',
+    'Checks them against your criteria and flags gaps.',
+    'Builds the analysis, pricing and deal structure.',
+    'Your deal lead or credit officer makes the call.',
+    'Records the decision and updates the pipeline.',
+    'Reports on the pipeline and the book.',
+  ],
+  'real-estate': [
+    'When a property, booking or lead comes in.',
+    'Collects listings, leases and operating data.',
+    'Matches records and flags what needs attention.',
+    'Builds the deal view, schedule or itinerary.',
+    'Your manager or principal approves.',
+    'Updates the system your team works from.',
+    'Reports by property, portfolio or trip.',
+  ],
+  'operations-erp': [
+    'When an order, quote request or job comes in.',
+    'Captures the order, customer and stock details.',
+    'Checks pricing, stock and capacity.',
+    'Builds the quote, job ticket or schedule.',
+    'Your operations lead approves.',
+    'Sends it to the floor, the customer and the books.',
+    'Reports on jobs, margins and delivery.',
+  ],
+  'growth-seo': [
+    'On a publishing schedule you set.',
+    'Gathers search demand and your source material.',
+    'Checks topics against what already ranks.',
+    'Drafts the pages, answers or video.',
+    'Your marketing lead approves before anything goes live.',
+    'Publishes to your site and channels.',
+    'Reports on rankings, traffic and leads.',
+  ],
+};

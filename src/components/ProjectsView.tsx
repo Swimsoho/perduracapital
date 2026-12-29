@@ -8,7 +8,7 @@ import {
   type InquiryTrack,
   type PortfolioCategoryId,
 } from '../data/perduraData';
-import { PLATFORM_CATALOG, PLATFORM_FAQ } from '../data/platforms';
+import { PLATFORM_CATALOG, PLATFORM_FAQ, platformHref, slugify } from '../data/platforms';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
 interface ProjectsViewProps {
@@ -228,7 +228,7 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
       <section className="border-b border-[#D8D1C5] bg-[#F4F1EA]">
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <SectionHeadingReveal className="max-w-3xl mb-12">
-            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#9E6330] mb-3">
+            <p className="section-eyebrow text-[#9E6330]">
               01 · Architecture Showcase by Discipline
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E] leading-tight">
@@ -322,7 +322,7 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
         <div className="max-w-[1200px] mx-auto px-6 py-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
             <SectionHeadingReveal className="max-w-2xl">
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#255387] mb-3">
+              <p className="section-eyebrow text-[#255387]">
                 02 · Platforms by Category
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#111E2E] leading-tight">
@@ -402,7 +402,7 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
                       .map((p) => (
                         <article
                           key={p.title}
-                          className={`p-6 border rounded-sm flex flex-col justify-between ${
+                          className={`p-6 border rounded-sm flex flex-col justify-between relative hover:border-[#9E6330] transition-colors ${
                             p.perdura
                               ? 'bg-[#192736] border-[#192736] text-[#FAF8F4]'
                               : 'bg-[#FAF8F4] border-[#D8D1C5]'
@@ -436,25 +436,17 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
                               {p.summary}
                             </p>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onStartInquiry(
-                                p.category === 'finance-cfo' ? 'cfo-services' : 'ai-advisory',
-                                p.perdura
-                                  ? `Interested in access to ${p.title}.`
-                                  : `Interested in a platform like: ${p.title} (${p.type}).`
-                              )
-                            }
-                            className={`inline-flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer self-start ${
+                          <a
+                            href={platformHref(slugify(p.title))}
+                            className={`inline-flex items-center gap-1.5 text-xs font-bold transition-colors self-start after:absolute after:inset-0 ${
                               p.perdura
                                 ? 'text-[#D6B084] hover:text-white'
                                 : 'text-[#192736] hover:text-[#9E6330]'
                             }`}
                           >
-                            <span>{p.perdura ? 'Request Access' : 'Build One Like This'}</span>
+                            <span>See How It Works</span>
                             <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
+                          </a>
                         </article>
                       ))}
                   </div>
