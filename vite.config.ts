@@ -3,11 +3,15 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import {defineConfig} from 'vite';
-import {ARTICLES, ARTICLES_PUBLISHED, articleHtml} from './src/data/articles';
-import {AI_PORTFOLIO_CATEGORIES} from './src/data/perduraData';
+import {createElement} from 'react';
+import {renderToString} from 'react-dom/server';
+import {createServer, defineConfig} from 'vite';
+import {ARTICLES, ARTICLES_PUBLISHED} from './src/data/articles';
 import {PLATFORM_CATALOG, PLATFORM_FAQ} from './src/data/platforms';
 import {ROUTES, SITE_URL, articlePath, articleTitle} from './src/data/routes';
+
+const LOGO = '/assets/aistudio/perdura_logo_twotone_on_cloud_white_bc935ce7.png';
+const OG_IMAGE = '/og.jpg';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -39,101 +43,101 @@ export default defineConfig(() => {
       {
         name: 'per-route-html',
         apply: 'build',
-        closeBundle(error?: Error): void {
+        async closeBundle(error?: Error): Promise<void> {
           if (error) {
             return;
           }
           const distDir = path.resolve(currentDir, 'dist');
           const shell = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
           const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-          // Article pages also carry their full text and Article structured data,
-          // so the content is in the HTML before JavaScript runs.
-          const routes: {path: string; title: string; description: string; body?: string; head?: string}[] = [
-            ...Object.values(ROUTES).map((r) =>
-              r === ROUTES.resources
-                ? {
-                    ...r,
-                    body:
-                      `<h1>Resources</h1><ul>` +
-                      ARTICLES.map((a) => `<li><a href="${articlePath(a)}">${esc(a.title)}</a></li>`).join('') +
-                      `</ul>`,
-                  }
-                : r === ROUTES.projects
-                  ? {
-                      ...r,
-                      // Same catalog and FAQ the page renders, readable without JavaScript.
-                      body:
-                        `<h1>75+ Platforms Built to Help Owners Run Their Businesses</h1>` +
-                        `<p>${esc(r.description)}</p>` +
-                        AI_PORTFOLIO_CATEGORIES.filter((c) => c.id !== 'all')
-                          .map(
-                            (c) =>
-                              `<h2>${esc(c.label)}</h2><ul>` +
-                              PLATFORM_CATALOG.filter((p) => p.category === c.id)
-                                .map((p) => `<li><strong>${esc(p.title)}</strong> (${esc(p.type)}): ${esc(p.summary)}</li>`)
-                                .join('') +
-                              `</ul>`,
-                          )
-                          .join('') +
-                        `<h2>Common questions about our platforms</h2>` +
-                        PLATFORM_FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join(''),
-                      head: `<script type="application/ld+json">${JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'CollectionPage',
-                        name: r.title,
-                        description: r.description,
-                        url: SITE_URL + r.path,
-                        publisher: {'@type': 'Organization', name: 'Perdura Capital', url: SITE_URL},
-                        mainEntity: {
-                          '@type': 'ItemList',
-                          numberOfItems: PLATFORM_CATALOG.length,
-                          itemListElement: PLATFORM_CATALOG.map((p, i) => ({
-                            '@type': 'ListItem',
-                            position: i + 1,
-                            name: p.title,
-                            description: p.summary,
-                          })),
-                        },
-                      }).replace(/</g, '\\u003c')}</script>`,
-                    }
-                  : r,
-            ),
+          // Every page is rendered to HTML here with the real React app, so its full
+          // text is in the file before JavaScript runs (search and AI crawlers).
+          const vite = await createServer({server: {middlewareMode: true}, appType: 'custom', logLevel: 'error'});
+          const {default: App} = await vite.ssrLoadModule('/src/App.tsx');
+          const render = (pathname: string) => {
+            (globalThis as any).location = {pathname, hash: ''};
+            return renderToString(createElement(App));
+          };
+          const ld = (data: object) =>
+            `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', ...data}).replace(/</g, '\\u003c')}</script>`;
+          const org = {'@type': 'Organization', name: 'Perdura Capital', url: SITE_URL, logo: SITE_URL + LOGO};
+          const crumbs = (items: [string, string][]) =>
+            ld({
+              '@type': 'BreadcrumbList',
+              itemListElement: items.map(([name, p], i) => ({'@type': 'ListItem', position: i + 1, name, item: SITE_URL + p})),
+            });
+          const service = (r: {path: string; description: string}, name: string) =>
+            ld({'@type': 'Service', name, description: r.description, url: SITE_URL + r.path, provider: org, areaServed: 'US'});
+          const heads: Record<string, string> = {
+            [ROUTES.home.path]:
+              ld({...org, description: ROUTES.home.description}) +
+              ld({'@type': 'WebSite', name: 'Perdura Capital', url: SITE_URL}),
+            [ROUTES.capital.path]: service(ROUTES.capital, 'Permanent capital: equity, real estate and lending'),
+            [ROUTES.ai.path]: service(ROUTES.ai, 'AI Advisory'),
+            [ROUTES.cfo.path]: service(ROUTES.cfo, 'Fractional CFO Services'),
+            [ROUTES.projects.path]:
+              ld({
+                '@type': 'CollectionPage',
+                name: ROUTES.projects.title,
+                description: ROUTES.projects.description,
+                url: SITE_URL + ROUTES.projects.path,
+                publisher: org,
+                mainEntity: {
+                  '@type': 'ItemList',
+                  numberOfItems: PLATFORM_CATALOG.length,
+                  itemListElement: PLATFORM_CATALOG.map((p, i) => ({
+                    '@type': 'ListItem',
+                    position: i + 1,
+                    name: p.title,
+                    description: p.summary,
+                  })),
+                },
+              }) +
+              ld({
+                '@type': 'FAQPage',
+                mainEntity: PLATFORM_FAQ.map((f) => ({
+                  '@type': 'Question',
+                  name: f.q,
+                  acceptedAnswer: {'@type': 'Answer', text: f.a},
+                })),
+              }),
+          };
+          const routes: {path: string; title: string; description: string; head?: string; type?: string}[] = [
+            ...Object.values(ROUTES).map((r) => ({
+              ...r,
+              head: (heads[r.path] ?? '') + (r.path === '/' ? '' : crumbs([['Home', '/'], [r.title.split(/ — |: /)[0], r.path]])),
+            })),
             ...ARTICLES.map((a) => ({
               path: articlePath(a),
               title: articleTitle(a),
               description: a.description,
-              body: articleHtml(a),
-              head: `<script type="application/ld+json">${JSON.stringify({
-                '@context': 'https://schema.org',
-                '@type': 'Article',
-                headline: a.title,
-                description: a.description,
-                datePublished: ARTICLES_PUBLISHED,
-                mainEntityOfPage: SITE_URL + articlePath(a),
-                author: {'@type': 'Organization', name: 'Perdura Capital', url: SITE_URL},
-                publisher: {'@type': 'Organization', name: 'Perdura Capital', url: SITE_URL},
-              }).replace(/</g, '\\u003c')}</script>`,
+              type: 'article',
+              head:
+                ld({
+                  '@type': 'Article',
+                  headline: a.title,
+                  description: a.description,
+                  datePublished: ARTICLES_PUBLISHED,
+                  image: SITE_URL + OG_IMAGE,
+                  mainEntityOfPage: SITE_URL + articlePath(a),
+                  author: org,
+                  publisher: org,
+                }) + crumbs([['Home', '/'], ['Resources', ROUTES.resources.path], [a.title, articlePath(a)]]),
             })),
           ];
           for (const route of routes) {
-            if (route.path === '/') {
-              continue;
-            }
             const swaps: [RegExp, string][] = [
               [/<title>[^<]*<\/title>/, `<title>${esc(route.title)}</title>`],
               [/(<meta name="description" content=")[^"]*/, `$1${esc(route.description)}`],
               [/(<meta property="og:title" content=")[^"]*/, `$1${esc(route.title)}`],
               [/(<meta property="og:description" content=")[^"]*/, `$1${esc(route.description)}`],
+              [/(<meta property="og:type" content=")[^"]*/, `$1${route.type ?? 'website'}`],
               [/(<link rel="canonical" href=")[^"]*/, `$1${SITE_URL}${route.path}`],
               [/(<meta property="og:url" content=")[^"]*/, `$1${SITE_URL}${route.path}`],
+              [/<div id="root"><\/div>/, `<div id="root">${render(route.path).replace(/\$/g, '$$$$')}</div>`],
+              [/<\/head>/, `${(route.head ?? '').replace(/\$/g, '$$$$')}</head>`],
             ];
             let html = shell;
-            if (route.body) {
-              swaps.push([/<div id="root"><\/div>/, `<div id="root">${route.body.replace(/\$/g, '$$$$')}</div>`]);
-            }
-            if (route.head) {
-              swaps.push([/<\/head>/, `${route.head.replace(/\$/g, '$$$$')}</head>`]);
-            }
             for (const [pattern, replacement] of swaps) {
               if (!pattern.test(html)) {
                 throw new Error(`per-route-html: ${pattern} not found in index.html`);
@@ -143,14 +147,28 @@ export default defineConfig(() => {
             fs.mkdirSync(path.join(distDir, route.path), {recursive: true});
             fs.writeFileSync(path.join(distDir, route.path, 'index.html'), html);
           }
-          const urls = routes.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`).join('\n');
+          await vite.close();
+          const today = new Date().toISOString().slice(0, 10);
+          const urls = routes.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${today}</lastmod></url>`).join('\n');
           fs.writeFileSync(
             path.join(distDir, 'sitemap.xml'),
             `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
           );
+          // Named AI search crawlers are listed so the intent is explicit, not just implied by "*".
           fs.writeFileSync(
             path.join(distDir, 'robots.txt'),
-            `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+            `User-agent: *\nAllow: /\nDisallow: /api/\n\n` +
+              ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']
+                .map((bot) => `User-agent: ${bot}\nAllow: /\n\n`)
+                .join('') +
+              `Sitemap: ${SITE_URL}/sitemap.xml\n`,
+          );
+          fs.writeFileSync(
+            path.join(distDir, 'llms.txt'),
+            `# Perdura Capital\n> ${ROUTES.home.description}\n\n## Pages\n` +
+              Object.values(ROUTES).map((r) => `- [${r.title}](${SITE_URL}${r.path}): ${r.description}\n`).join('') +
+              `\n## Guides\n` +
+              ARTICLES.map((a) => `- [${a.title}](${SITE_URL}${articlePath(a)}): ${a.description}\n`).join(''),
           );
         },
       },

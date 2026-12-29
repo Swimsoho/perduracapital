@@ -487,18 +487,3 @@ export const ARTICLES: Article[] = [
     ],
   },
 ];
-
-const escapeHtml = (t: string) =>
-  t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-// Static HTML for the build: gives crawlers the full article before JavaScript runs.
-export const articleHtml = (a: Article) =>
-  `<article><h1>${escapeHtml(a.title)}</h1><p>${escapeHtml(a.description)}</p>` +
-  a.sections
-    .map(
-      (s) =>
-        `<h2>${escapeHtml(s.heading)}</h2>` +
-        s.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join(''),
-    )
-    .join('') +
-  `</article>`;

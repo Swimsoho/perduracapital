@@ -26,7 +26,7 @@ export const ROUTES: Record<ActiveView, { path: string; title: string; descripti
   },
   ai: {
     path: '/ai-advisory',
-    title: 'AI Advisory — Perdura Capital',
+    title: 'AI Advisory for Mid-Market Companies — Perdura Capital',
     description:
       'Vendor-neutral AI advisory for mid-market finance, operations, and service leaders: high-ROI workflows, governance, and bounded pilots in 30 to 90 days.',
   },
@@ -38,7 +38,7 @@ export const ROUTES: Record<ActiveView, { path: string; title: string; descripti
   },
   resources: {
     path: '/resources',
-    title: 'Resources: Guides & Videos on Capital, Real Estate, Lending & AI — Perdura Capital',
+    title: 'Resources: Capital, Real Estate, Lending & AI Guides — Perdura Capital',
     description:
       'Plain-English guides and short videos from Perdura Capital on permanent capital, founder succession, commercial real estate, private credit, valuation, AI, and CFO services.',
   },
@@ -58,3 +58,17 @@ export const viewFromPath = (pathname: string): ActiveView => {
   if (path.startsWith(ROUTES.resources.path + '/')) return 'resources';
   return (Object.keys(ROUTES) as ActiveView[]).find((v) => ROUTES[v].path === path) ?? 'home';
 };
+
+// Props for a real <a href> that navigates in-app: crawlers and "open in new tab" get the URL.
+export const linkProps = (
+  nav: (view: ActiveView, sectionId?: string) => void,
+  view: ActiveView,
+  sectionId?: string,
+) => ({
+  href: ROUTES[view].path + (sectionId ? `#${sectionId}` : ''),
+  onClick: (e: { preventDefault(): void; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean }) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    nav(view, sectionId);
+  },
+});
