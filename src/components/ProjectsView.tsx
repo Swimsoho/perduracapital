@@ -26,7 +26,7 @@ const FLAGSHIP_DOMAINS = [
     accentText: 'text-[#A7F3D0]',
     borderAccent: 'border-[#2B6B5F]',
     summary:
-      'Built from 20+ years of CFO discipline—unifying live general ledger sync, multi-entity P&L variance tracking, automated tax & credit-card spend ledgers, and dynamic business valuation workbenches.',
+      'Built from 30 years of CFO discipline—unifying live general ledger sync, multi-entity P&L variance tracking, automated tax & credit-card spend ledgers, and dynamic business valuation workbenches.',
     examples: [
       'PerduraCEO & PerduraCFO Live SaaS Dashboards',
       'Tax Document & Bookkeeping Intelligence Portals',

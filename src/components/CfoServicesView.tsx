@@ -410,7 +410,7 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
                   Production financial portals built to replace expensive BI &amp; reporting tools.
                 </h2>
                 <p className="text-sm sm:text-base text-[#4A5568] mt-2 leading-relaxed">
-                  Drawing on 20+ years of CFO leadership and 75+ custom builds, these financial
+                  Drawing on 30 years of CFO leadership and 75+ custom builds, these financial
                   intelligence systems unify live general ledger reporting, valuation, tax/spend
                   control, and deal underwriting—available via a flat monthly fee or scoped project
                   build (contact to discuss).
