@@ -48,7 +48,7 @@ export function Navbar({ activeView, onNavigateView, onOpenInquiry }: NavbarProp
         >
           <img
             src="/assets/aistudio/perdura_shaded_logo_option3_transparent_806c9d0b.png"
-            alt=""
+            alt="Perdura Capital logo"
             className="h-8 w-auto object-contain shrink-0"
             referrerPolicy="no-referrer"
           />
