@@ -36,6 +36,12 @@ export const ROUTES: Record<ActiveView, { path: string; title: string; descripti
     description:
       'Perdura CFO delivers fractional CFO stewardship: real-time P&L visibility, scenario forecasts, and an AI-ready data foundation.',
   },
+  about: {
+    path: '/about',
+    title: 'About Perdura Capital — Founder, Location & Services',
+    description:
+      'Perdura Capital is a New York firm founded in 2025 by Craig Swimmer. It provides long-term capital, fractional CFO services, AI advisory, and custom platforms.',
+  },
   resources: {
     path: '/resources',
     title: 'Resources: Capital, Real Estate, Lending & AI Guides — Perdura Capital',

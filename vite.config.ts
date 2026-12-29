@@ -6,7 +6,8 @@ import { fileURLToPath } from 'url';
 import {createElement} from 'react';
 import {renderToString} from 'react-dom/server';
 import {createServer, defineConfig} from 'vite';
-import {ARTICLES, ARTICLES_PUBLISHED} from './src/data/articles';
+import {ARTICLES, ARTICLES_PUBLISHED, AUTHOR} from './src/data/articles';
+import {COMPANY} from './src/components/AboutView';
 import {PLATFORM_CATALOG, PLATFORM_FAQ} from './src/data/platforms';
 import {ROUTES, SITE_URL, articlePath, articleTitle} from './src/data/routes';
 
@@ -61,6 +62,26 @@ export default defineConfig(() => {
           const ld = (data: object) =>
             `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', ...data}).replace(/</g, '\\u003c')}</script>`;
           const org = {'@type': 'Organization', name: 'Perdura Capital', url: SITE_URL, logo: SITE_URL + LOGO};
+          const person = {
+            '@type': 'Person',
+            name: AUTHOR.name,
+            jobTitle: AUTHOR.title,
+            url: SITE_URL + ROUTES.about.path,
+            worksFor: org,
+          };
+          const fullOrg = {
+            ...org,
+            description: ROUTES.home.description,
+            foundingDate: COMPANY.founded,
+            founder: {...person, worksFor: undefined},
+            address: {'@type': 'PostalAddress', addressLocality: COMPANY.city, addressRegion: 'NY', addressCountry: 'US'},
+            areaServed: 'US',
+          };
+          const faq = (items: {q: string; a: string}[]) =>
+            ld({
+              '@type': 'FAQPage',
+              mainEntity: items.map((f) => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}})),
+            });
           const crumbs = (items: [string, string][]) =>
             ld({
               '@type': 'BreadcrumbList',
@@ -70,8 +91,9 @@ export default defineConfig(() => {
             ld({'@type': 'Service', name, description: r.description, url: SITE_URL + r.path, provider: org, areaServed: 'US'});
           const heads: Record<string, string> = {
             [ROUTES.home.path]:
-              ld({...org, description: ROUTES.home.description}) +
+              ld(fullOrg) +
               ld({'@type': 'WebSite', name: 'Perdura Capital', url: SITE_URL}),
+            [ROUTES.about.path]: ld({'@type': 'AboutPage', name: ROUTES.about.title, url: SITE_URL + ROUTES.about.path, mainEntity: fullOrg}),
             [ROUTES.capital.path]: service(ROUTES.capital, 'Permanent capital: equity, real estate and lending'),
             [ROUTES.ai.path]: service(ROUTES.ai, 'AI Advisory'),
             [ROUTES.cfo.path]: service(ROUTES.cfo, 'Fractional CFO Services'),
@@ -93,14 +115,7 @@ export default defineConfig(() => {
                   })),
                 },
               }) +
-              ld({
-                '@type': 'FAQPage',
-                mainEntity: PLATFORM_FAQ.map((f) => ({
-                  '@type': 'Question',
-                  name: f.q,
-                  acceptedAnswer: {'@type': 'Answer', text: f.a},
-                })),
-              }),
+              faq(PLATFORM_FAQ),
           };
           const routes: {path: string; title: string; description: string; head?: string; type?: string}[] = [
             ...Object.values(ROUTES).map((r) => ({
@@ -117,12 +132,14 @@ export default defineConfig(() => {
                   '@type': 'Article',
                   headline: a.title,
                   description: a.description,
-                  datePublished: ARTICLES_PUBLISHED,
+                  datePublished: a.published ?? ARTICLES_PUBLISHED,
                   image: SITE_URL + OG_IMAGE,
                   mainEntityOfPage: SITE_URL + articlePath(a),
-                  author: org,
+                  author: person,
                   publisher: org,
-                }) + crumbs([['Home', '/'], ['Resources', ROUTES.resources.path], [a.title, articlePath(a)]]),
+                }) +
+                (a.faq ? faq(a.faq) : '') +
+                crumbs([['Home', '/'], ['Resources', ROUTES.resources.path], [a.title, articlePath(a)]]),
             })),
           ];
           for (const route of routes) {
@@ -158,7 +175,7 @@ export default defineConfig(() => {
           fs.writeFileSync(
             path.join(distDir, 'robots.txt'),
             `User-agent: *\nAllow: /\nDisallow: /api/\n\n` +
-              ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']
+              ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended']
                 .map((bot) => `User-agent: ${bot}\nAllow: /\n\n`)
                 .join('') +
               `Sitemap: ${SITE_URL}/sitemap.xml\n`,

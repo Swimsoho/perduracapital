@@ -1,8 +1,8 @@
 import type { MouseEvent } from 'react';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
-import { ARTICLES, type Article } from '../data/articles';
+import { ARTICLES, ARTICLES_PUBLISHED, AUTHOR, type Article } from '../data/articles';
 import type { ActiveView } from '../data/perduraData';
-import { ROUTES, articlePath } from '../data/routes';
+import { ROUTES, articlePath, linkProps } from '../data/routes';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
 interface ResourcesViewProps {
@@ -90,7 +90,25 @@ export function ResourcesView({ article, onNavigate, onNavigateView }: Resources
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold leading-[1.08] tracking-tight text-[#111E2E] mb-5">
               {article.title}
             </h1>
-            <p className="text-lg leading-relaxed text-[#2D3B4E] mb-10">{article.description}</p>
+            <p className="text-lg leading-relaxed text-[#2D3B4E] mb-5">{article.description}</p>
+            <p className="text-sm text-[#4A5568] mb-10">
+              By{' '}
+              <a
+                {...linkProps(onNavigateView, 'about', 'founder')}
+                className="font-semibold text-[#111E2E] underline underline-offset-2 hover:text-[#9E6330]"
+              >
+                {AUTHOR.name}
+              </a>
+              , {AUTHOR.title} of Perdura Capital ·{' '}
+              <time dateTime={article.published ?? ARTICLES_PUBLISHED}>
+                {new Date(article.published ?? ARTICLES_PUBLISHED).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                  timeZone: 'UTC',
+                })}
+              </time>
+            </p>
 
             <aside
               className="bg-[#F4F1EA] border border-[#D8D1C5] border-l-4 rounded-sm p-6 mb-10"
@@ -120,8 +138,82 @@ export function ResourcesView({ article, onNavigate, onNavigateView }: Resources
                     {p}
                   </p>
                 ))}
+                {s.table && (
+                  <div className="overflow-x-auto mb-4">
+                    <table className="w-full min-w-[520px] text-left text-[15px] leading-relaxed border border-[#D8D1C5]">
+                      <thead className="bg-[#F4F1EA] text-[#111E2E]">
+                        <tr>
+                          {s.table.head.map((h, i) => (
+                            <th key={i} scope="col" className="px-3.5 py-2.5 font-bold border-b border-[#D8D1C5]">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="text-[#2D3B4E]">
+                        {s.table.rows.map((row) => (
+                          <tr key={row[0]} className="border-b border-[#ECE7DC] align-top">
+                            {row.map((cell, i) =>
+                              i === 0 ? (
+                                <th key={i} scope="row" className="px-3.5 py-2.5 font-semibold text-[#111E2E]">
+                                  {cell}
+                                </th>
+                              ) : (
+                                <td key={i} className="px-3.5 py-2.5">
+                                  {cell}
+                                </td>
+                              ),
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {s.steps && (
+                  <ol className="list-decimal pl-6 space-y-2 text-[17px] leading-[1.7] text-[#2D3B4E] mb-4">
+                    {s.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                )}
+                {s.note && <p className="text-sm leading-relaxed text-[#526071] mb-4">{s.note}</p>}
               </section>
             ))}
+
+            {article.faq && (
+              <section className="mb-9">
+                <h2 className="font-editorial text-[28px] sm:text-3xl font-bold leading-tight text-[#111E2E] mb-3.5">
+                  Frequently asked questions
+                </h2>
+                {article.faq.map((f) => (
+                  <div key={f.q} className="mb-5">
+                    <h3 className="text-lg font-bold text-[#111E2E] mb-1.5">{f.q}</h3>
+                    <p className="text-[17px] leading-[1.75] text-[#2D3B4E]">{f.a}</p>
+                  </div>
+                ))}
+              </section>
+            )}
+
+            {article.sources && (
+              <section className="mb-9">
+                <h2 className="font-editorial text-2xl font-bold text-[#111E2E] mb-3">Sources</h2>
+                <ul className="list-disc pl-6 space-y-1.5 text-[15px] leading-relaxed text-[#2D3B4E]">
+                  {article.sources.map((src) => (
+                    <li key={src.url}>
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        className="underline underline-offset-2 hover:text-[#9E6330]"
+                      >
+                        {src.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <button
               type="button"

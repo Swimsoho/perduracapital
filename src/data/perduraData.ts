@@ -1,4 +1,4 @@
-export type ActiveView = 'home' | 'capital' | 'ai' | 'cfo' | 'projects' | 'resources';
+export type ActiveView = 'home' | 'capital' | 'ai' | 'cfo' | 'projects' | 'resources' | 'about';
 
 export type InquiryTrack =
   | 'founder-succession'
@@ -171,9 +171,9 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
   {
     initials: 'CS',
     name: 'Craig Swimmer',
-    role: 'Managing Partner',
-    tenureOrFocus: '20+ Years · Financial Strategy & Capital Allocation',
-    bio: 'Leads Perdura Capital’s investment thesis, permanent capital stewardship, and founder partnerships. With over two decades in financial strategy and capital markets, Craig guides portfolio leaders and clients with institutional rigor and owner-aligned discipline.',
+    role: 'Founder and CEO',
+    tenureOrFocus: '30 Years · CFO, Advisor & Business Coach',
+    bio: 'Leads Perdura Capital’s investment thesis, permanent capital stewardship, and founder partnerships. With 30 years as a CFO and advisor, including multiple private equity deals, Craig guides portfolio leaders and clients with institutional rigor and owner-aligned discipline.',
   },
   {
     initials: 'SJ',

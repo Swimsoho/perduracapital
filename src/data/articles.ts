@@ -3,19 +3,33 @@
 
 export interface Article {
   slug: string;
-  category: 'Capital' | 'Equity' | 'Real Estate' | 'Lending' | 'AI Advisory' | 'CFO Services' | 'Industry';
+  category: 'Capital' | 'Equity' | 'Real Estate' | 'Lending' | 'AI Advisory' | 'CFO Services' | 'Platforms' | 'Industry';
   accent: string;
   title: string;
   description: string;
   minutes: number;
   // Internal page this article supports, and the label of the link to it.
-  related: 'capital' | 'ai' | 'cfo';
+  related: 'capital' | 'ai' | 'cfo' | 'projects';
   relatedLabel: string;
   takeaways: string[];
-  sections: { heading: string; paragraphs: string[] }[];
+  // A section renders its paragraphs, then the table, then the numbered steps, then the note.
+  sections: {
+    heading: string;
+    paragraphs: string[];
+    table?: { head: string[]; rows: string[][] };
+    steps?: string[];
+    note?: string;
+  }[];
+  faq?: { q: string; a: string }[];
+  sources?: { label: string; url: string }[];
+  // ISO date; articles without one were published on ARTICLES_PUBLISHED.
+  published?: string;
 }
 
 export const ARTICLES_PUBLISHED = '2026-12-11';
+
+// Named author for every article: shown as the byline and in each page's structured data.
+export const AUTHOR = { name: 'Craig Swimmer', title: 'Founder and CEO' };
 
 export const ARTICLES: Article[] = [
   {
@@ -483,6 +497,522 @@ export const ARTICLES: Article[] = [
         paragraphs: [
           'Operational discipline does not mean remaking a company in the owner’s image. A business that has prospered for decades did so because of its culture, its relationships, and the judgment of its people. A good long-term owner protects those strengths, adds financial visibility and modern tools where they help, and otherwise leaves capable managers to run the company. Improvement of this kind compounds quietly, year after year.',
         ],
+      },
+    ],
+  },
+  {
+    slug: 'how-much-does-a-fractional-cfo-cost',
+    category: 'CFO Services',
+    accent: '#1B4D45',
+    title: 'How Much Does a Fractional CFO Cost in 2026?',
+    description:
+      'What a fractional CFO costs in 2026 by the hour and by the month, what moves the price, and how it compares with hiring a full-time CFO.',
+    minutes: 6,
+    related: 'cfo',
+    relatedLabel: 'Explore Perdura CFO services',
+    published: '2026-12-29',
+    takeaways: [
+      'A fractional CFO in the United States usually costs $3,000 to $12,000 a month, or roughly $150 to $450 an hour.',
+      'Most small and mid-sized companies pay $5,000 to $7,500 a month for ongoing work.',
+      'Hours, the state of the books, and complexity move the price more than anything else.',
+      'Once you need a CFO more than two to three days every week, a full-time hire costs about the same.',
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          'A fractional CFO in the United States usually costs between $3,000 and $12,000 a month in 2026, or roughly $150 to $450 an hour. Most small and mid-sized companies land between $5,000 and $7,500 a month for ongoing work. The price depends mostly on how many hours you need and how complicated your finances are.',
+        ],
+      },
+      {
+        heading: 'What published 2026 rates show',
+        paragraphs: [
+          'The figures below come from four published 2026 rate guides. They differ because they measure different things: marketplaces report what independent CFOs list, and firms report what they charge for a packaged service.',
+        ],
+        table: {
+          head: ['Source', 'Hourly rate', 'Monthly cost'],
+          rows: [
+            ['GoFractional rate benchmarks', '$125 to $225 for the middle half of rates, $179 average', '$6,500 to $11,700 at 13 hours a week'],
+            ['OpsFi 2026 pricing guide', '$200 to $350 for most experienced CFOs', '$5,000 to $7,500 most common'],
+            ['FractionalCXO cost guide', '$200 to $450', '$3,000 to $12,000'],
+            ['Spectrum Careers', '$150 to $450', '$3,000 to $12,000'],
+          ],
+        },
+        note: 'These are market rates published by other firms. They are not Perdura prices.',
+      },
+      {
+        heading: 'What you get at each level',
+        paragraphs: [
+          'Fractional CFO work is usually sold as a monthly retainer sized to the hours involved, with larger one-time projects priced separately.',
+        ],
+        table: {
+          head: ['Level', 'Typical monthly cost', 'Hours a month', 'What it covers'],
+          rows: [
+            ['Advisory only', '$2,000 to $4,000', '4 to 8', 'A monthly review, a sounding board, lender or board preparation'],
+            ['Standard retainer', '$5,000 to $8,000', '10 to 15', 'Forecasting, cash management, monthly reporting, key metrics'],
+            ['Growth stage', '$8,000 to $12,000', '15 to 25', 'The above plus pricing, hiring plans, and financing work'],
+            ['Fundraise or sale project', '$15,000 to $40,000 per project', 'Fixed fee', 'A raise, a refinancing, or preparation for a sale'],
+          ],
+        },
+        note: 'Levels and ranges are from the FractionalCXO cost guide.',
+      },
+      {
+        heading: 'What moves the price',
+        paragraphs: ['Five things explain most of the difference between a low quote and a high one.'],
+        steps: [
+          'Hours. This is the largest factor. A CFO who joins one meeting a month costs far less than one who runs your weekly cash call.',
+          'The state of the books. If the bookkeeping is behind or unreliable, the first months cost more because the numbers have to be fixed before they can be used.',
+          'Complexity. Several entities, inventory, debt covenants, or outside investors all add work.',
+          'Transactions. Raising capital, refinancing, or selling the company is usually priced as a separate project.',
+          'Experience. A CFO who has taken companies through a sale or a raise charges more than a generalist.',
+        ],
+      },
+      {
+        heading: 'Fractional or full-time?',
+        paragraphs: [
+          'OpsFi puts the full cost of a full-time CFO, once bonus, equity, benefits, and recruiting are included, at $350,000 to $500,000 or more a year. A fractional CFO at $6,000 a month costs $72,000 a year.',
+          'The fractional route stops making sense once you need the person more than about two to three days every week. At that point a full-time hire costs about the same and gives you more. Until then, a fractional CFO gives a growing company senior judgment at a fraction of the cost.',
+        ],
+      },
+      {
+        heading: 'How to compare quotes',
+        paragraphs: [
+          'Ask each firm the same questions. How many hours are included each month? Who does the work, the senior CFO or a junior analyst? What will you receive every month: a forecast, a cash report, a board pack? Is cleanup of the books included or billed separately? What is the notice period?',
+          'A lower monthly fee with few hours and no named deliverables is often the more expensive choice. Price the outcome you need, such as a reliable 13-week cash forecast or lender-ready reporting, and compare quotes against that.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How much does a fractional CFO cost per month?',
+        a: 'Most published 2026 guides put it between $3,000 and $12,000 a month, with $5,000 to $7,500 the most common range for small and mid-sized companies.',
+      },
+      {
+        q: 'What is the hourly rate for a fractional CFO?',
+        a: 'Published 2026 rates run from about $150 to $450 an hour. One benchmark of listed rates shows an average of $179 and a middle range of $125 to $225.',
+      },
+      {
+        q: 'Is a fractional CFO worth it for a company under $10 million in revenue?',
+        a: 'It usually is when the company has outgrown a bookkeeper but cannot justify a full-time finance executive. The clearest signs are cash surprises, a lender or investor asking for forecasts, or an owner making pricing and hiring decisions without reliable numbers.',
+      },
+      {
+        q: 'What is the difference between a fractional CFO and a bookkeeper or controller?',
+        a: 'A bookkeeper records what happened. A controller makes sure the records are right and closes the month. A CFO uses the numbers to decide what to do next.',
+      },
+    ],
+    sources: [
+      { label: 'GoFractional: Fractional CFO cost and rates', url: 'https://www.gofractional.com/insights/rates/cfo' },
+      { label: 'OpsFi: Fractional CFO cost in 2026', url: 'https://opsfi.co/insights/fractional-cfo-cost-when-to-hire' },
+      { label: 'FractionalCXO: Fractional CFO cost guide', url: 'https://fractionalcxo.to/guides/fractional-cfo-cost-guide' },
+      { label: 'Spectrum Careers: Fractional CFO cost vs full-time CFO salary', url: 'https://www.spectrumcareers.com/fractional-cfo-cost-vs-full-time-cfo-salary/' },
+    ],
+  },
+  {
+    slug: 'permanent-capital-vs-private-equity-vs-family-office',
+    category: 'Capital',
+    accent: '#2A3B4C',
+    title: 'Permanent Capital vs Private Equity vs Family Office: Which Buyer Is Right for Your Business?',
+    description:
+      'How permanent capital, private equity, and family office buyers differ on holding period, debt, control, and what happens to your team after the sale.',
+    minutes: 6,
+    related: 'capital',
+    relatedLabel: 'See how Perdura deploys permanent capital',
+    published: '2026-12-29',
+    takeaways: [
+      'Private equity buys a business to sell it again, usually within a few years.',
+      'A permanent capital buyer has no fund deadline and intends to keep the company.',
+      'A family office invests one family\u2019s money and can behave like either.',
+      'The right buyer depends on what you want for the company, your people, and your own role after closing.',
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          'Private equity buys a business to sell it again, usually within a few years. A permanent capital buyer has no fund deadline and intends to hold. A family office invests one family\u2019s money and can go either way. The right buyer depends on what you want for the company, your people, and your own role after closing.',
+        ],
+      },
+      {
+        heading: 'The three buyers side by side',
+        paragraphs: ['Each row describes the usual pattern. Individual firms vary, so confirm every point with the buyer in front of you.'],
+        table: {
+          head: ['', 'Private equity', 'Permanent capital', 'Family office'],
+          rows: [
+            ['Whose money', 'Outside investors in a fund', 'The buyer\u2019s own or long-term capital', 'One family\u2019s wealth'],
+            ['Holding period', 'A few years, set by the fund\u2019s life', 'Open-ended', 'Varies by family'],
+            ['Plan for the company', 'Grow, then sell', 'Own and operate', 'Varies'],
+            ['Use of debt', 'Often significant', 'Usually modest', 'Usually modest'],
+            ['Pace of change after closing', 'Fast', 'Gradual', 'Varies'],
+            ['Your role after the sale', 'Often stays through the next sale, with rolled equity', 'Flexible, from full exit to staying on', 'Flexible'],
+            ['A second sale', 'Expected', 'Not planned', 'Possible'],
+          ],
+        },
+      },
+      {
+        heading: 'Private equity',
+        paragraphs: [
+          'A private equity firm raises a fund from outside investors and has to return their money within the fund\u2019s life. That deadline shapes everything. The firm buys, pushes for growth, and sells again. Sellers often keep a minority stake and take part in the second sale, which can pay well. The trade-off is that the company will be sold again, and the next owner is unknown.',
+          'Private equity fits an owner who wants the highest price, is comfortable with debt on the business, and is willing to work toward a second sale.',
+        ],
+      },
+      {
+        heading: 'Permanent capital',
+        paragraphs: [
+          'A permanent capital buyer is not working against a fund deadline. It buys with the intention of holding, so decisions are made for the long run and not for an exit. Debt is usually lower and change after closing is usually slower. The price may not be the highest offer on the table, because the buyer is not underwriting a quick resale.',
+          'Permanent capital fits an owner who cares what happens to employees, customers, and the company name, and who would rather sell once than twice.',
+        ],
+      },
+      {
+        heading: 'Family office',
+        paragraphs: [
+          'A family office invests a single family\u2019s money. Some behave like private equity and some behave like permanent owners. They can be flexible on structure and patient on timing, but experience running companies varies widely. Ask how many businesses the family has bought and who will actually work with you after closing.',
+          'A family office fits an owner who finds a family whose intentions match their own and who has checked how the family\u2019s earlier purchases turned out.',
+        ],
+      },
+      {
+        heading: 'Six questions to ask any buyer',
+        paragraphs: ['The answers tell you more than the label a buyer puts on itself.'],
+        steps: [
+          'Where does your money come from, and when does it have to be returned?',
+          'How long have you held the companies you bought, and have you sold any?',
+          'How much debt will you put on my business?',
+          'Who makes decisions after closing, and how often will I hear from them?',
+          'What happened to the management team in your last three purchases?',
+          'Can I speak with two owners who sold to you?',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'What is the difference between permanent capital and private equity?',
+        a: 'Private equity invests from a fund with a fixed life and plans to sell each company. Permanent capital has no fund deadline and plans to keep the company.',
+      },
+      {
+        q: 'Do permanent capital buyers pay less than private equity?',
+        a: 'Sometimes. A buyer who plans to resell with heavy debt can often bid more. Sellers who choose permanent capital are usually weighing price against certainty, lower debt, and what happens to their people.',
+      },
+      {
+        q: 'Is a family office a good buyer for a small business?',
+        a: 'It can be. The answer depends on the particular family, so check their record on earlier purchases and who you will work with day to day.',
+      },
+      {
+        q: 'Can I keep working in the business after I sell?',
+        a: 'With most buyers, yes. Agree on your role, your pay, and how long you will stay before you sign.',
+      },
+    ],
+  },
+  {
+    slug: 'custom-platform-vs-off-the-shelf-software',
+    category: 'Platforms',
+    accent: '#9E6330',
+    title: 'Custom Platform or Off-the-Shelf Software: When Does Building Your Own Pay Off?',
+    description:
+      'What custom software costs in 2026, how it compares with subscriptions over five years, and the signs that building your own platform is worth it.',
+    minutes: 6,
+    related: 'projects',
+    relatedLabel: 'See the platforms Perdura has built',
+    published: '2026-12-29',
+    takeaways: [
+      'Buy off-the-shelf software when your process looks like everyone else\u2019s.',
+      'Build when the process sets your business apart, or when you pay people to work around software that does not fit.',
+      'A focused internal tool costs about $25,000 to $75,000. A full custom operations system costs $150,000 to $500,000 or more.',
+      'Compare total cost over five years, including upkeep of 15% to 25% of the build cost each year.',
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          'Buy off-the-shelf software when your process looks like everyone else\u2019s. Build a custom platform when the process is what sets your business apart, or when you are paying people to work around software that does not fit. Custom costs more at the start and can cost less over five years once subscriptions and workarounds are counted.',
+        ],
+      },
+      {
+        heading: 'Cost and time side by side',
+        paragraphs: [
+          'Clutch\u2019s project data, as cited by Keyhole Software, puts the average custom software project at $132,480 over about 13 months. The ranges below are for US projects in 2026.',
+        ],
+        table: {
+          head: ['', 'Off-the-shelf', 'Custom platform'],
+          rows: [
+            ['Upfront cost', 'Low', '$25,000 to $75,000 for a focused internal tool; $150,000 to $500,000 or more for a full operations system'],
+            ['Ongoing cost', 'A subscription that grows with users and modules', 'Upkeep of about 15% to 25% of the build cost each year'],
+            ['Time to start using it', 'Days to weeks', '2 to 4 months for a focused tool; 9 to 18 months for a full system'],
+            ['Fit to your process', 'You adapt to the software', 'The software is built around you'],
+            ['Ownership', 'You rent it', 'You own it'],
+            ['Main risk', 'Price rises, limits, a vendor that changes direction', 'A project that runs over, or a builder who disappears'],
+          ],
+        },
+        note: 'Cost and timeline ranges are from GoTech Solutions\u2019 2026 US guide and Keyhole Software\u2019s 2026 benchmarks.',
+      },
+      {
+        heading: 'Run the five-year math',
+        paragraphs: [
+          'Compare total cost over five years, not the first invoice. For a subscription, add the yearly fee, the add-on modules, and the staff hours spent on workarounds and re-keying data between systems. For a custom build, add the build cost and the yearly upkeep.',
+          'Here is an illustration. A $200,000 build with 20% yearly upkeep from the second year costs about $360,000 over five years. A subscription would have to cost about $72,000 a year, all in, to match that. Kanopy Labs notes that a mid-market NetSuite subscription starts near $50,000 a year and often passes $200,000 in total by year three once modules and users are added.',
+        ],
+      },
+      {
+        heading: 'Signs that building pays off',
+        paragraphs: ['The more of these that apply, the stronger the case for a custom platform.'],
+        steps: [
+          'Your team keeps the real process in spreadsheets next to the software you pay for.',
+          'You pay for three or more tools that do not talk to each other, and someone moves data between them by hand.',
+          'Subscription costs rise every time you add a person or a location.',
+          'The way you quote, schedule, underwrite, or serve customers is a competitive advantage that generic software flattens.',
+          'Customers or partners need to log in and see their own information.',
+          'You could sell access to the platform to others in your industry.',
+        ],
+      },
+      {
+        heading: 'Signs you should buy',
+        paragraphs: [
+          'Buy when the process is standard, such as payroll, general accounting, or email. Buy when only a handful of people will use it, when the process is still changing every month, or when you need it working next week. In each of these cases a subscription is cheaper and faster, and nothing about your business is lost by using the same tool as everyone else.',
+        ],
+      },
+      {
+        heading: 'The middle path',
+        paragraphs: [
+          'Most companies should do both. Keep standard software for standard work, and build one focused platform for the single workflow that standard software handles badly. Start with the smallest version that removes the worst workaround, use it for a few months, then extend it.',
+          'Perdura Capital has built more than 75 custom platforms, ERPs, and dashboards across finance, lending, real estate, and logistics, including PerduraCFO, PerduraCEO, Perdura Intelligence, and Distress Radar. Most of them began as one narrow tool for one costly workaround.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How much does custom software cost for a mid-sized business?',
+        a: 'Published 2026 guides put a focused internal tool at $25,000 to $75,000 and a full custom operations system at $150,000 to $500,000 or more. The average project in Clutch\u2019s data is about $132,000.',
+      },
+      {
+        q: 'How long does it take to build custom software?',
+        a: 'A focused tool takes about 2 to 4 months. A system that runs a whole operation takes 9 to 18 months and is usually delivered in stages.',
+      },
+      {
+        q: 'Is custom software cheaper than a subscription in the long run?',
+        a: 'It can be, once subscription fees, add-ons, and workaround labor pass the cost of the build plus upkeep. Run the five-year comparison with your own numbers.',
+      },
+      {
+        q: 'What does custom software cost to maintain?',
+        a: 'Plan for about 15% to 25% of the build cost each year.',
+      },
+    ],
+    sources: [
+      { label: 'GoTech Solutions: Custom software development cost in 2026', url: 'https://gotechsolutions.co/blog/custom-software-development-cost/' },
+      { label: 'Keyhole Software: Custom software development cost, 2026 benchmarks', url: 'https://keyholesoftware.com/cost-custom-software-development/' },
+      { label: 'Kanopy Labs: How much does it cost to build a custom ERP system in 2026?', url: 'https://kanopylabs.com/blog/how-much-does-it-cost-to-build-a-custom-erp-system' },
+    ],
+  },
+  {
+    slug: 'how-much-does-ai-consulting-cost',
+    category: 'AI Advisory',
+    accent: '#255387',
+    title: 'How Much Does AI Consulting Cost for a Mid-Sized Company?',
+    description:
+      'What AI consulting costs in 2026 by the hour, by the project, and by the month, what drives the price, and how to budget a first project.',
+    minutes: 6,
+    related: 'ai',
+    relatedLabel: 'Explore Perdura AI Advisory',
+    published: '2026-12-29',
+    takeaways: [
+      'Most AI consultants who work with small and mid-sized US companies charge $100 to $350 an hour.',
+      'An assessment and roadmap usually costs $5,000 to $40,000 as a fixed fee.',
+      'Ongoing advisory runs about $1,500 to $8,000 a month.',
+      'No independent survey of these prices exists, so treat published ranges as asking prices.',
+    ],
+    sections: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          'Most AI consultants who work with small and mid-sized US companies charge $100 to $350 an hour in 2026. An assessment and roadmap usually costs $5,000 to $40,000 as a fixed fee. Ongoing advisory runs about $1,500 to $8,000 a month. Large national firms charge more, often $400 an hour and up.',
+          'There is no independent survey of AI consulting prices. These figures are the ranges that consulting firms publish themselves, so treat them as asking prices.',
+        ],
+      },
+      {
+        heading: 'Published 2026 ranges by type of work',
+        paragraphs: ['The table gathers the ranges from four published 2026 pricing guides.'],
+        table: {
+          head: ['What you are buying', 'Typical range', 'Source'],
+          rows: [
+            ['Hourly advice, independent or small firm', '$100 to $350 an hour', 'NextGen Code, David Bitton'],
+            ['Hourly advice, large firm', '$250 to $500 or more an hour', 'David Bitton'],
+            ['Assessment and roadmap, fixed fee', '$5,000 to $25,000, up to $40,000 for wider scope', 'Thanexa Solutions, NextGen Code'],
+            ['Advisory retainer', '$1,500 to $8,000 a month', 'NextGen Code, OperatorZero, Thanexa Solutions'],
+            ['Build and support retainer', '$5,000 to $20,000 a month', 'NextGen Code'],
+            ['Custom AI application', '$1,500 for one automation to $250,000 or more', 'NextGen Code'],
+          ],
+        },
+        note: 'These are market rates published by other firms. They are not Perdura prices. As one more reference point, the US government\u2019s contract rate database lists AI consultant job titles at $119.65 to $293.48 an hour, as reported by David Bitton in November 2026.',
+      },
+      {
+        heading: 'Three ways it is priced',
+        paragraphs: ['The pricing model decides who carries the risk if the work takes longer than planned.'],
+        table: {
+          head: ['Model', 'Best for', 'Watch out for'],
+          rows: [
+            ['Hourly', 'Short advice, second opinions, small fixes', 'Open-ended bills. Ask for a cap.'],
+            ['Fixed fee', 'An assessment, a roadmap, or one defined build', 'Vague scope. Get the deliverables in writing.'],
+            ['Monthly retainer', 'Ongoing improvement after the first project', 'Paying for idle hours. Review it every quarter.'],
+          ],
+        },
+      },
+      {
+        heading: 'What moves the price',
+        paragraphs: ['Scope matters more than the hourly rate.'],
+        steps: [
+          'Scope. One workflow costs far less than a company-wide program.',
+          'The state of your data. Clean, connected data makes everything cheaper. Scattered spreadsheets add weeks.',
+          'The number of systems. Each system the work has to connect to adds cost.',
+          'Advice or build. A consultant who only advises costs less than one who also builds and supports what they recommend.',
+          'Firm size. Large firms charge more for the same hour.',
+        ],
+      },
+      {
+        heading: 'Costs people forget',
+        paragraphs: [
+          'The consultant\u2019s fee is only part of the budget. Your own team will spend time on interviews, testing, and review. People need training before they will use what was built. The AI tools themselves are billed by usage, so there is a running cost every month. And the system needs upkeep as your process and the tools change.',
+        ],
+      },
+      {
+        heading: 'How to budget a first project',
+        paragraphs: ['Work backward from the saving, not forward from a quote.'],
+        steps: [
+          'Pick one workflow where time or money is clearly being lost.',
+          'Estimate the yearly saving in hours and dollars.',
+          'Set a payback target. Twelve to eighteen months is a common choice.',
+          'Multiply the yearly saving by the payback period in years. A workflow that saves $40,000 a year with an 18-month target supports a budget of about $60,000.',
+          'Ask for a fixed price or a not-to-exceed cap once the scope is written down.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How much does an AI consultant charge per hour?',
+        a: 'Published 2026 guides put independent consultants and small firms at $100 to $350 an hour and large firms at $250 to $500 or more.',
+      },
+      {
+        q: 'How much does an AI strategy assessment cost?',
+        a: 'Usually $5,000 to $25,000 as a fixed fee for a small or mid-sized company, and up to about $40,000 when several departments are covered.',
+      },
+      {
+        q: 'Is it cheaper to pay hourly or a fixed fee?',
+        a: 'Hourly suits short, open-ended advice. For a defined piece of work, a fixed fee or a capped price protects your budget.',
+      },
+      {
+        q: 'Do we need a consultant, or can we do this ourselves?',
+        a: 'Many teams can start on their own with off-the-shelf AI tools. A consultant earns the fee when the work touches several systems, sensitive data, or a process the business depends on.',
+      },
+    ],
+    sources: [
+      { label: 'NextGen Code: AI consulting cost in 2026', url: 'https://nextgencode.com/journal/ai-consulting-cost' },
+      { label: 'David Bitton: AI consulting rates in 2026', url: 'https://www.davidmbitton.com/blog/ai-consulting-rates/' },
+      { label: 'Thanexa Solutions: AI consulting cost in 2026', url: 'https://www.thanexasolutions.com/blog/ai-consulting-cost-2026' },
+      { label: 'OperatorZero: AI consultant cost 2026', url: 'https://operatorzero.ai/ai-consultant-cost' },
+      { label: 'Skill Mammoth: AI consulting for small business (2026)', url: 'https://skillmammoth.com/blog/ai-consulting-for-small-business' },
+    ],
+  },
+  {
+    slug: 'how-to-build-a-13-week-cash-flow-forecast',
+    category: 'CFO Services',
+    accent: '#1B4D45',
+    title: 'How to Build a 13-Week Cash Flow Forecast',
+    description:
+      'A step-by-step guide to building a 13-week cash flow forecast: what goes in it, a worked example, and the mistakes that make it wrong.',
+    minutes: 6,
+    related: 'cfo',
+    relatedLabel: 'Explore Perdura CFO services',
+    published: '2026-12-29',
+    takeaways: [
+      'A 13-week cash flow forecast projects the cash coming into and going out of your bank accounts, week by week, for the next quarter.',
+      'Build it from the bank balance, receivables, and payables, not from the income statement.',
+      'Forecast when customers actually pay, not when their invoices say they should.',
+      'Update it every week. The value is in comparing the forecast with what happened.',
+    ],
+    sections: [
+      {
+        heading: 'What it is',
+        paragraphs: [
+          'A 13-week cash flow forecast is a week-by-week projection of the cash coming into and going out of your bank accounts over the next quarter. You build it from your bank balance, what customers owe you, and what you owe, and you update it every week. Its job is to show a cash shortfall weeks before it happens.',
+          'Thirteen weeks is one quarter. It is long enough to see a problem coming and act on it, and short enough that the numbers rest on real invoices and bills and not on guesses. Lenders commonly ask for one when a business is under pressure or borrowing against receivables.',
+        ],
+      },
+      {
+        heading: 'What you need before you start',
+        paragraphs: [
+          'Gather seven things: today\u2019s balance in every bank account, your receivables aging report, your payables aging report, payroll dates and amounts, the dates of loan, lease, and rent payments, tax due dates, and any large one-time items you know are coming.',
+        ],
+      },
+      {
+        heading: 'Eight steps to build it',
+        paragraphs: ['A single spreadsheet is enough.'],
+        steps: [
+          'Set up the grid. Thirteen columns, one per week. Rows for opening cash, each type of receipt, each type of payment, net change, and closing cash.',
+          'Enter opening cash. Use the actual bank balance, not the accounting balance.',
+          'Forecast receipts. Go through receivables customer by customer and place each invoice in the week you expect the cash, based on how that customer actually pays. Then add expected new sales.',
+          'Enter payroll. Put each pay run in its week, including payroll taxes and benefits.',
+          'Enter fixed payments. Rent, loan payments, leases, insurance, and subscriptions go in the weeks they leave the account.',
+          'Enter vendor payments. Place payables in the week you will actually pay them.',
+          'Add taxes and one-time items. Sales tax, estimated income tax, equipment, annual renewals, and owner distributions.',
+          'Calculate. Opening cash plus receipts minus payments gives closing cash. Each week\u2019s closing cash is the next week\u2019s opening cash.',
+        ],
+      },
+      {
+        heading: 'A worked example',
+        paragraphs: ['The figures are illustrative and shown in thousands of dollars. Payments are in parentheses.'],
+        table: {
+          head: ['', 'Week 1', 'Week 2', 'Week 3', 'Week 4'],
+          rows: [
+            ['Opening cash', '250', '305', '270', '330'],
+            ['Customer receipts', '120', '90', '110', '70'],
+            ['Payroll', '0', '(85)', '0', '(85)'],
+            ['Vendors', '(45)', '(40)', '(50)', '(40)'],
+            ['Rent, debt, and tax', '(20)', '0', '0', '(60)'],
+            ['Net change', '55', '(35)', '60', '(115)'],
+            ['Closing cash', '305', '270', '330', '215'],
+          ],
+        },
+        note: 'Week 4 is the one to notice. Payroll and a tax payment land in the same week that receipts dip, and cash falls by $115,000. Seeing that three weeks ahead gives you time to chase a receivable or move a vendor payment.',
+      },
+      {
+        heading: 'Run it every week',
+        paragraphs: ['The forecast earns its keep in the weekly review.'],
+        steps: [
+          'Replace last week\u2019s forecast with what actually happened.',
+          'Compare the two and find out why they differed.',
+          'Add a new week at the end so the forecast always looks 13 weeks out.',
+          'Set a minimum cash level. Any week that falls below it needs a decision now.',
+        ],
+      },
+      {
+        heading: 'Mistakes that make the forecast wrong',
+        paragraphs: [
+          'The most common mistake is using invoice terms in place of real payment behavior. If a customer pays in 52 days, forecast 52 days. The second is building the forecast from the income statement. Profit is not cash, so build it from the bank balance, receivables, and payables.',
+          'Irregular items cause most surprises, so do not forget taxes, insurance, and annual renewals. Do not build it once and leave it. And do not make it too detailed: fifteen to twenty-five rows is enough for most companies.',
+        ],
+      },
+      {
+        heading: 'When to get help',
+        paragraphs: [
+          'Most owners can build a first version in a spreadsheet in an afternoon. Help is worth paying for when the business has several entities, when a lender wants the forecast in a set format, or when cash is tight enough that an error would be costly. This is core work for a fractional CFO.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'What is a 13-week cash flow forecast?',
+        a: 'It is a weekly projection of cash receipts and payments for the next quarter, built from the bank balance, receivables, and payables and updated every week.',
+      },
+      {
+        q: 'Why 13 weeks and not 12 months?',
+        a: 'A 12-month forecast is built on assumptions and is used for planning. A 13-week forecast is built on real invoices and bills and is used to manage cash.',
+      },
+      {
+        q: 'How often should a 13-week cash flow forecast be updated?',
+        a: 'Weekly. Replace the past week with actual figures and add a new week at the end.',
+      },
+      {
+        q: 'Can I build a 13-week cash flow forecast in Excel?',
+        a: 'Yes. A single spreadsheet with thirteen weekly columns is enough for most companies.',
+      },
+      {
+        q: 'What is the difference between a cash flow forecast and a budget?',
+        a: 'A budget is a plan for revenue and expenses, usually by month for a year. A cash flow forecast shows when money actually arrives and leaves.',
       },
     ],
   },

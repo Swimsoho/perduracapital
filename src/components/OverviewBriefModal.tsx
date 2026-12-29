@@ -120,7 +120,7 @@ export function OverviewBriefModal({ open, onClose }: OverviewBriefModalProps) {
           </div>
 
           <div className="pt-2 text-xs text-[#526071] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span>Managing Partner: Craig Swimmer · perduracapital.com</span>
+            <span>Founder and CEO: Craig Swimmer · perduracapital.com</span>
             <span>AI Advisory: app.perduracapital.ai · CFO Services: perduracfo.com</span>
           </div>
         </div>
