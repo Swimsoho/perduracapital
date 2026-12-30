@@ -1,5 +1,7 @@
 import {
-  Banknote, Building2, ClipboardCheck, HardHat, Handshake, KeyRound, Landmark, Layers, Puzzle, Search, Sprout, Users,
+  ArrowLeftRight, Banknote, BadgeCheck, Building2, ClipboardCheck, ClipboardList, Factory, FileCheck, FileText, HardHat,
+  Handshake, KeyRound, Landmark, Layers, ListChecks, MessageSquareLock, Puzzle, RefreshCw, Scale, Search, ShieldCheck,
+  Sprout, Store, Timer, TrendingUp, Truck, Users,
   type LucideIcon,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -8,6 +10,12 @@ import type { ReactNode } from 'react';
 // The diagrams show ideas, not measured figures, so they carry no numbers.
 export const CARD_COLORS = ['#2A3B4C', '#9E6330', '#1B4D45', '#255387'];
 const GREY = '#B8B0A2';
+
+// Soft tint for a card in the given colour; shared with the card grids on other pages.
+export const cardTint = (color: string) => ({
+  borderTopColor: color,
+  background: `linear-gradient(160deg, color-mix(in srgb, ${color} 11%, white), white 65%)`,
+});
 
 type Visual = { caption: string; draw: (c: string) => ReactNode };
 
@@ -86,6 +94,24 @@ const ICONS: Record<string, LucideIcon> = {
   'Sponsors and developers': Users,
   Borrowers: Banknote,
   'Buyers and investors': Search,
+  'The right banks': Landmark,
+  'A case a banker can approve': FileCheck,
+  'Terms, not only the rate': ListChecks,
+  'More than one offer': Scale,
+  'SBA 7(a)': BadgeCheck,
+  'SBA 504': Factory,
+  'Using both': ArrowLeftRight,
+  'What we do': ShieldCheck,
+  'Growth and expansion': TrendingUp,
+  'Buying a business or a partner’s share': Store,
+  'Equipment and vehicles': Truck,
+  'Owner-occupied real estate': Building2,
+  'Refinancing and consolidation': RefreshCw,
+  'Bridge and private credit': Timer,
+  'A confidential conversation': MessageSquareLock,
+  'Our assessment': ClipboardList,
+  'The package': FileText,
+  'Terms and closing': Handshake,
 };
 
 export function CardIcon({ title, color }: { title: string; color: string }) {

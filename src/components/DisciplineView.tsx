@@ -3,7 +3,7 @@ import { ARTICLES, AUTHOR } from '../data/articles';
 import { DISCIPLINES_UPDATED, type Discipline } from '../data/disciplines';
 import type { ActiveView, InquiryTrack } from '../data/perduraData';
 import { articlePath, linkProps } from '../data/routes';
-import { CARD_COLORS, CardIcon, CardVisual } from './CardVisuals';
+import { CARD_COLORS, CardIcon, CardVisual, cardTint } from './CardVisuals';
 import { EditorialImage } from './EditorialImage';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
@@ -176,10 +176,7 @@ export function DisciplineView({ page, onNavigate, onNavigateView, onStartInquir
                     <div
                       key={c.title}
                       className="flex flex-col border border-[#D8D1C5] border-t-4 rounded-sm p-6"
-                      style={{
-                        borderTopColor: color,
-                        background: `linear-gradient(160deg, color-mix(in srgb, ${color} 11%, white), white 65%)`,
-                      }}
+                      style={cardTint(color)}
                     >
                       <div className="flex items-center gap-3.5 mb-3">
                         <CardIcon title={c.title} color={color} />

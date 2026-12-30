@@ -8,6 +8,7 @@ import {
   type ActiveView,
   type InquiryTrack,
 } from '../data/perduraData';
+import { cardTint } from './CardVisuals';
 import { CfoTrendChart } from './DataVisualizations';
 import { platformHref } from '../data/platforms';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
@@ -338,7 +339,8 @@ export function CfoServicesView({ onNavigateView, onStartInquiry }: CfoServicesV
                       );
                     }
                   }}
-                  className={`p-6 bg-white border border-[#D8D1C5] border-t-4 hover:border-[#1B4D45] hover:shadow-md transition-shadow duration-150 rounded-sm cursor-pointer ${borderTop.split(' ')[0]}`}
+                  className="p-6 border border-[#D8D1C5] border-t-4 hover:shadow-md transition-shadow duration-150 rounded-sm cursor-pointer"
+                  style={cardTint(borderTop.match(/#\w{6}/)![0])}
                 >
                   <span className={`font-mono text-xs font-bold tabular-nums ${borderTop.split(' ')[1]}`}>
                     {cap.index}
