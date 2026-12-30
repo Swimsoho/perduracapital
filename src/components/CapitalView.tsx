@@ -8,6 +8,7 @@ import {
   type InquiryTrack,
 } from '../data/perduraData';
 import { linkProps } from '../data/routes';
+import { cardTint } from './CardVisuals';
 import { CompoundingHorizonChart } from './DataVisualizations';
 import { EditorialImage } from './EditorialImage';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
@@ -214,7 +215,8 @@ export function CapitalView({ onNavigateView, onStartInquiry }: CapitalViewProps
                 return (
                   <div
                     key={item.index}
-                    className={`p-5 bg-white border border-[#D8D1C5] border-t-4 rounded-sm ${accentClass.split(' ')[0]}`}
+                    className="p-5 border border-[#D8D1C5] border-t-4 rounded-sm"
+                    style={cardTint(accentClass.match(/#\w{6}/)![0])}
                   >
                     <div className="flex gap-3.5">
                       <span
