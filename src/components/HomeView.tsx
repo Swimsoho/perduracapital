@@ -758,7 +758,7 @@ export function HomeView({
             <button
               type="button"
               onClick={() => onStartInquiry('institutional-investor')}
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#111E2E] border-b-2 border-[#9E6330] pb-1 hover:text-[#255387] hover:border-[#255387] transition-colors whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-[#FAF8F4] bg-[#2A3B4C] hover:bg-[#9E6330] rounded-sm transition-colors whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer"
             >
               <span>Connect With Leadership</span>
               <ArrowRight className="w-4 h-4" />

@@ -280,7 +280,7 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
                   <button
                     type="button"
                     onClick={() => jumpToCatalog(domain.category)}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-[#D6B084] hover:text-white transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-[#D6B084] border border-[#D6B084]/60 hover:border-white hover:text-white rounded-sm transition-colors cursor-pointer"
                   >
                     <span>Filter This Vertical Below</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -438,10 +438,10 @@ export function ProjectsView({ onNavigateView, onStartInquiry }: ProjectsViewPro
                           </div>
                           <a
                             href={platformHref(slugify(p.title))}
-                            className={`inline-flex items-center gap-1.5 text-xs font-bold transition-colors self-start after:absolute after:inset-0 ${
+                            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-sm transition-colors self-start after:absolute after:inset-0 ${
                               p.perdura
-                                ? 'text-[#D6B084] hover:text-white'
-                                : 'text-[#192736] hover:text-[#9E6330]'
+                                ? 'text-[#111E2E] bg-[#D6B084] hover:bg-white'
+                                : 'text-white bg-[#192736] hover:bg-[#9E6330]'
                             }`}
                           >
                             <span>See How It Works</span>

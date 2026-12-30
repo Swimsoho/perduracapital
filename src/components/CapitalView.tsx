@@ -114,6 +114,7 @@ export function CapitalView({ onNavigateView, onStartInquiry }: CapitalViewProps
                 ))}
               </ul>
 
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() =>
@@ -122,21 +123,26 @@ export function CapitalView({ onNavigateView, onStartInquiry }: CapitalViewProps
                     `Inquiry regarding ${area.title}: ${area.subtitle}.`
                   )
                 }
-                className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-[#FAF8F4] bg-[#2A3B4C] hover:bg-[#9E6330] transition-colors duration-150 rounded-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2A3B4C]"
+                className={`inline-flex items-center justify-center gap-2.5 px-6 py-3 text-sm font-semibold transition-colors duration-150 rounded-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2A3B4C] ${
+                  area.targetView
+                    ? 'text-[#2A3B4C] bg-white border-2 border-[#2A3B4C] hover:bg-[#2A3B4C] hover:text-[#FAF8F4]'
+                    : 'text-[#FAF8F4] bg-[#2A3B4C] hover:bg-[#9E6330]'
+                }`}
               >
                 <span>Discuss {area.title}</span>
-                <ArrowRight className="w-4 h-4 text-[#E2BD82]" />
+                <ArrowRight className={`w-4 h-4 ${area.targetView ? '' : 'text-[#E2BD82]'}`} />
               </button>
               {area.targetView && (
                 <a
                   {...linkProps(onNavigateView, area.targetView)}
-                  className="inline-flex items-center gap-1.5 ml-5 text-sm font-semibold underline underline-offset-4 hover:text-[#9E6330]"
-                  style={{ color: area.accentColor }}
+                  className="order-first inline-flex items-center justify-center gap-2.5 px-6 py-3 text-sm font-semibold text-[#FAF8F4] border-2 border-transparent hover:brightness-125 transition duration-150 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2A3B4C]"
+                  style={{ backgroundColor: area.accentColor }}
                 >
                   Read the full {area.title.toLowerCase().replace(' investments', '')} story
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               )}
+              </div>
             </div>
           </div>
         </section>
