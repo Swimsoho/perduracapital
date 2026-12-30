@@ -152,7 +152,7 @@ export function AiPortfolioAndRoiSection({
                   <div className="pt-3.5 border-t border-[#E5DFD2] text-xs text-[#3D4858]">
                     <span className="font-bold text-[#1B4D45]">Replaces: </span>
                     <span>{build.replaces}</span>
-                    <a href={platformHref(build.id)} className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#192736] hover:text-[#1B4D45] transition-colors after:absolute after:inset-0">
+                    <a href={platformHref(build.id)} className="mt-3 flex w-fit items-center gap-1.5 text-xs font-bold px-3.5 py-2 text-white bg-[#192736] hover:bg-[#9E6330] rounded-sm transition-colors after:absolute after:inset-0">
                       <span>See How It Works</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </a>
