@@ -60,6 +60,14 @@ export function Footer({ onNavigateView }: FooterProps) {
               </li>
               <li>
                 <a
+ {...linkProps(onNavigateView, 'lending')}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Lending &amp; Business Financing
+                </a>
+              </li>
+              <li>
+                <a
  {...linkProps(onNavigateView, 'home', 'portfolio')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >

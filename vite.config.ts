@@ -9,6 +9,7 @@ import {createServer, defineConfig} from 'vite';
 import {ARTICLES, ARTICLES_PUBLISHED, AUTHOR} from './src/data/articles';
 import {COMPANY} from './src/components/AboutView';
 import {DISCIPLINES_UPDATED, EQUITY, REAL_ESTATE} from './src/data/disciplines';
+import {LENDING} from './src/data/lending';
 import {PLATFORM_CATALOG, PLATFORM_FAQ} from './src/data/platforms';
 import {ROUTES, SITE_URL, articlePath, articleTitle} from './src/data/routes';
 
@@ -101,6 +102,8 @@ export default defineConfig(() => {
             [ROUTES.equity.path]: service(ROUTES.equity, 'Long-term equity partnerships for business owners') + page(ROUTES.equity) + faq(EQUITY.faq),
             [ROUTES.realEstate.path]:
               service(ROUTES.realEstate, 'Real estate: off-market deals, lending, co-GP partnerships and development') + page(ROUTES.realEstate) + faq(REAL_ESTATE.faq),
+            [ROUTES.lending.path]:
+              service(ROUTES.lending, 'Business financing: SBA loans, lines of credit, bank negotiation and loan default workouts') + page(ROUTES.lending) + faq(LENDING.faq),
             [ROUTES.ai.path]: service(ROUTES.ai, 'AI Advisory'),
             [ROUTES.cfo.path]: service(ROUTES.cfo, 'Fractional CFO Services'),
             [ROUTES.projects.path]:

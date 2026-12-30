@@ -20,6 +20,7 @@ import { PlatformShowcaseModal } from './components/PlatformVisuals';
 import { PartnerInquirySection } from './components/PartnerInquirySection';
 import { ProjectsView } from './components/ProjectsView';
 import { EQUITY, REAL_ESTATE } from './data/disciplines';
+import { LENDING } from './data/lending';
 import type { ActiveView, InquiryTrack } from './data/perduraData';
 import { ROUTES, SITE_URL, articleFromPath, articlePath, articleTitle, viewFromPath } from './data/routes';
 
@@ -112,6 +113,8 @@ export default function App() {
                 ? 'ai-advisory'
                 : activeView === 'cfo'
                 ? 'cfo-services'
+                : activeView === 'lending'
+                ? 'business-financing'
                 : activeView === 'realEstate'
                 ? 'institutional-investor'
                 : 'founder-succession'
@@ -134,10 +137,10 @@ export default function App() {
             <CapitalView onNavigateView={handleNavigateView} onStartInquiry={handleStartInquiry} />
           )}
 
-          {(activeView === 'equity' || activeView === 'realEstate') && (
+          {(activeView === 'equity' || activeView === 'realEstate' || activeView === 'lending') && (
             <DisciplineView
               key={activeView}
-              page={activeView === 'equity' ? EQUITY : REAL_ESTATE}
+              page={activeView === 'equity' ? EQUITY : activeView === 'lending' ? LENDING : REAL_ESTATE}
               onNavigate={go}
               onNavigateView={handleNavigateView}
               onStartInquiry={handleStartInquiry}

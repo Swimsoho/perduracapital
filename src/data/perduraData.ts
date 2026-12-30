@@ -1,10 +1,11 @@
-export type ActiveView = 'home' | 'capital' | 'ai' | 'cfo' | 'projects' | 'resources' | 'about' | 'equity' | 'realEstate';
+export type ActiveView = 'home' | 'capital' | 'ai' | 'cfo' | 'projects' | 'resources' | 'about' | 'equity' | 'realEstate' | 'lending';
 
 export type InquiryTrack =
   | 'founder-succession'
   | 'institutional-investor'
   | 'ai-advisory'
-  | 'cfo-services';
+  | 'cfo-services'
+  | 'business-financing';
 
 export interface MandatePillar {
   index: string;
@@ -823,13 +824,14 @@ export const CAPITAL_FOCUS_AREAS: CapitalFocusArea[] = [
     image: '/src/assets/images/hero_architecture_monolith_1796239487732.jpg',
     imageAlt: 'Institutional stone and bronze headquarters architecture',
     summary:
-      'Business financing for owners and operators: SBA loans, lines of credit, term and bridge loans, private credit, and help when a loan is in default.',
-    highlights: ['SBA loans & lines of credit', 'Help with loan defaults'],
+      'Business financing negotiated with banks for owners: SBA loans, lines of credit, term and bridge loans, and help when a loan is in default.',
+    highlights: ['SBA loans & lines of credit', 'We negotiate with banks for you'],
     accentColor: '#9E6330',
-    inquiryTrack: 'institutional-investor',
+    inquiryTrack: 'business-financing',
     slug: 'lending',
+    targetView: 'lending',
     detail:
-      'We help business owners get the financing that fits the business: SBA loans, lines of credit, term loans, and general business financing, arranged through an institutional banking network. For larger or more complex needs we provide tailored private credit, including senior and subordinated debt and bridge facilities. When a loan is already in default, we help owners work it out with the lender through restructuring, refinancing, or a negotiated resolution.',
+      'We help companies find the best financing for the business and its needs: SBA loans, lines of credit, term loans, and general business financing. Combining 30 years of financial experience with our banking relationships, we negotiate with banks on the owner’s behalf. When a loan is already in default, we help owners work it out with the lender through restructuring, refinancing, or a negotiated resolution.',
     focus: [
       'SBA loans, including 7(a) and 504',
       'Business lines of credit',
