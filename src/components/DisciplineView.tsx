@@ -3,6 +3,7 @@ import { ARTICLES, AUTHOR } from '../data/articles';
 import { DISCIPLINES_UPDATED, type Discipline } from '../data/disciplines';
 import type { ActiveView, InquiryTrack } from '../data/perduraData';
 import { articlePath, linkProps } from '../data/routes';
+import { CARD_COLORS, CardIcon, CardVisual } from './CardVisuals';
 import { EditorialImage } from './EditorialImage';
 import { SectionHeadingReveal } from './SectionHeadingReveal';
 
@@ -169,23 +170,31 @@ export function DisciplineView({ page, onNavigate, onNavigateView, onStartInquir
 
             {s.cards && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {s.cards.map((c, i) => (
-                  <div
-                    key={c.title}
-                    className="bg-white border border-[#D8D1C5] border-t-4 rounded-sm p-6"
-                    style={{ borderTopColor: page.accent }}
-                  >
-                    <div className="flex gap-3.5">
-                      <span className="font-mono text-sm font-bold tabular-nums pt-1 shrink-0" style={{ color: page.accent }}>
-                        {no(i)}
-                      </span>
-                      <div>
-                        <h3 className="font-editorial text-2xl font-bold text-[#111E2E] mb-1.5">{c.title}</h3>
-                        <p className="text-[15px] leading-relaxed text-[#4A5568]">{c.text}</p>
+                {s.cards.map((c, i) => {
+                  const color = CARD_COLORS[i % CARD_COLORS.length];
+                  return (
+                    <div
+                      key={c.title}
+                      className="flex flex-col border border-[#D8D1C5] border-t-4 rounded-sm p-6"
+                      style={{
+                        borderTopColor: color,
+                        background: `linear-gradient(160deg, color-mix(in srgb, ${color} 11%, white), white 65%)`,
+                      }}
+                    >
+                      <div className="flex items-center gap-3.5 mb-3">
+                        <CardIcon title={c.title} color={color} />
+                        <div>
+                          <span className="block font-mono text-xs font-bold tabular-nums" style={{ color }}>
+                            {no(i)}
+                          </span>
+                          <h3 className="font-editorial text-2xl font-bold leading-tight text-[#111E2E]">{c.title}</h3>
+                        </div>
                       </div>
+                      <p className="text-[15px] leading-relaxed text-[#4A5568] grow">{c.text}</p>
+                      <CardVisual title={c.title} color={color} />
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
 
