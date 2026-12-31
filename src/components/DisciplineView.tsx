@@ -35,6 +35,9 @@ export function DisciplineView({ page, onNavigate, onNavigateView, onStartInquir
       <section className="border-b border-[#D8D1C5] bg-gradient-to-b from-[#F4F1EA] via-[#F8F6F1] to-[#ECE7DC]">
         <div className="max-w-[1200px] mx-auto px-6 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
+            {page.logo && (
+              <img src={page.logo} alt={page.logoAlt ?? ""} width={482} height={378} className="h-28 sm:h-36 w-auto mb-8" />
+            )}
             <a
               {...linkProps(onNavigateView, 'capital')}
               className="inline-block text-xs font-bold tracking-[0.16em] uppercase mb-4 hover:underline underline-offset-4"

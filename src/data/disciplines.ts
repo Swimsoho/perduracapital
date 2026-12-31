@@ -12,6 +12,8 @@ export interface Discipline {
   lead: string;
   image: string;
   imageAlt: string;
+  logo?: string;
+  logoAlt?: string;
   facts: [string, string][];
   quote: string;
   // A section renders its paragraphs, then the list, the table, the cards, and the note.
@@ -153,6 +155,8 @@ export const REAL_ESTATE: Discipline = {
     'Perdura Capital looks for opportunities in every area of real estate. We specialize in off-market deals, lending and co-GP partnerships, and we take on development, deal consultation and analysis. Our team brings a combined 80 years of real estate experience to each one.',
   image: '/src/assets/images/real_assets_commercial_1796239488311.jpg',
   imageAlt: 'Limestone and glass commercial real estate atrium',
+  logo: '/assets/perdura-real-estate-logo.png',
+  logoAlt: 'Perdura Real Estate logo',
   facts: [
     ['80 years', 'Combined real estate experience on our team'],
     ['All areas', 'Of real estate considered'],
